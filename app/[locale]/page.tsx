@@ -18,6 +18,37 @@ import { getLocale, getPortfolio } from "@/lib/i18n";
 import { localizedPath } from "@/lib/locales";
 import { pageMetadata } from "@/lib/seo";
 
+const recommendationLabels = {
+  en: { title: "Recommendations", pending: "Recommendation coming soon." },
+  fr: { title: "Recommandations", pending: "Recommandation à venir." },
+  fa: { title: "توصیه‌نامه‌ها", pending: "توصیه‌نامه به‌زودی اضافه می‌شود." },
+  ar: { title: "التوصيات", pending: "ستُضاف التوصية قريبًا." },
+  de: { title: "Empfehlungen", pending: "Die Empfehlung folgt in Kürze." },
+};
+
+const recommendations: Array<{ name: string; initials: string; photo?: string; quote?: string }> = [
+  { name: "Alireza Hariri", initials: "AH" },
+  { name: "Mohammad Kiyan", initials: "MK" },
+  { name: "Amirmahdi Khosravi Tabrizi", initials: "AK" },
+  {
+    name: "Hossein Saberi",
+    initials: "HS",
+    quote: "Erfan is one of the most hardworking, dedicated, and technically skilled doubles partners for everyone. His ability in web, AI, and being a programmer is quite astonishing. The set of skills is enough to be a nightmare for bugs. Being an excellent tutor, a developer, and a student is not easy, but he can do them all perfectly, which shows that he is multi-task. I appreciate him because he chose a cut edge technology thesis, and it shows he is brave and futuristic. It’s my pleasure to recommend Erfan to everyone.",
+  },
+  {
+    name: "Iman Akrami",
+    initials: "IA",
+    quote: [
+      "When it comes to facing an issue methodically and with great persistence, I have always relayed on Erfan. We have been working for about 1.5 years, and in this short time, I have seen Erfan’s ability to self educate, self-organize and pull double his weight when it comes to it.",
+      "I personally have never had a problem with him when it comes to delegating something, it has been proven to me times and times that he takes his duties seriously and gives it as much as he is able. I also have great respect for those who continue to learn and never assume mastery; suffice to say Erfan is a lifelong learner if I’ve ever seen one.",
+      "In a short time, he was able to become an essential and powerful member of the team. I also appreciate his attitude in helping others and training the junior members of the team when he can.",
+      "From a teamwork point of view, it has been a blast working with him. Never once have we had an argument about something that wasn’t purely technical. By which I mean he never takes criticism and notes personally and has the ability to listen and respond, and if necessary, self adjust.",
+      "He is also friendly and very fun to work with. Someone whom you can talk to within a workplace is a rare phenomenon and Erfan is definitely it.",
+      "All in all, Any project or team would be lucky to have him. I certainly look forward to working with him in the future.",
+    ].join("\n\n"),
+  },
+];
+
 const contactMethods = [
   { label: "Email", detail: profile.email, href: `mailto:${profile.email}`, Icon: Mail },
   { label: "LinkedIn", detail: profile.name, href: profile.linkedin, Icon: Linkedin },
@@ -222,6 +253,27 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           </div>
         </section>
       )}
+
+      <section id="recommendations" className="light-section" aria-labelledby="recommendations-title">
+        <div className="shell section-space">
+          <h2 id="recommendations-title">{recommendationLabels[locale].title}<span>.</span></h2>
+          <ul className="recommendation-list">
+            {recommendations.map(({ name, initials, photo, quote }) => (
+              <li key={name} className="recommendation-card">
+                <div className="recommendation-author">
+                  {photo ? (
+                    <Image className="recommendation-avatar" src={photo} width={48} height={48} alt="" />
+                  ) : (
+                    <span className="recommendation-avatar" aria-hidden="true">{initials}</span>
+                  )}
+                  <h3><bdi>{name}</bdi></h3>
+                </div>
+                {quote ? <blockquote className="whitespace-pre-line" dir="auto">{quote}</blockquote> : <p>{recommendationLabels[locale].pending}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section id="contact" className="shell section-space contact-section" aria-labelledby="contact-title">
         <p className="eyebrow section-kicker"><Asterisk size={17} aria-hidden="true" /> {m.nav.contact}</p>
