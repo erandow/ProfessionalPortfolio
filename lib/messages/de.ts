@@ -30,7 +30,7 @@ export const messages: Messages = {
     tagline: "Sorgfältige Entwicklungsarbeit.", taglineEmphasis: "Spielerisches Denken.",
     viewWork: "Projekte ansehen", welcome: "Willkommen!", scroll: "Nach unten scrollen",
     portfolio: "Portfolio", selectedWork: "Ausgewählte Projekte",
-    aiGuideLink: "KI-Hilfe für die Zeitschriftenverwaltung",
+    aiGuideLink: "Fallstudie zum EKB-KI-Assistenten lesen",
     workAlt: "Illustration von Erfan Asadi beim Tippen an einem Schreibtisch mit Laptop und offenem Skizzenbuch",
     career: "Beruflicher Werdegang", experience: "Berufserfahrung",
     experienceAlt: "Illustration von Erfan Asadi, der seinem Team im Büro eine Projektübersicht erläutert",
@@ -52,6 +52,14 @@ export const messages: Messages = {
     all: "Alle Fallstudien", read: "Fallstudie lesen", readFor: "Fallstudie zu {project} lesen",
     role: "Rolle", stack: "Technologien", details: "Details zur Fallstudie", view: "Ansicht der Fallstudie",
     experience: "Erfahrungsbericht", engineering: "Technischer Einblick",
+    guideCase: {
+      demo: "25-Sekunden-Demo ansehen",
+      validation: "Inhalte und Freigabetests",
+      articles: "Hilfeartikel auf Englisch und Arabisch",
+      tests: "bestandene Integrationstests",
+      suites: "Integrationstest-Suiten",
+      scope: "Die Freigabetests umfassten unter anderem die Zeitschrifteneinstellungen und die API des KI-Assistenten.",
+    },
     guideExample: {
       caption: "Beispiel aus dem KI-Assistenten",
       question: "Wo stelle ich die maximale Wortzahl für Abstracts ein?",
@@ -194,7 +202,7 @@ export const content: ContentTranslation = {
       engineering: [
         { title: "Verweise mit der Oberfläche abgleichen", body: "Ein gemeinsames Verzeichnis von Seiten, Menüs und Einstellungen verbindet die Antworten mit ihren Zielen. Tests vergleichen das Verzeichnis mit den Routen und übersetzten Beschriftungen im Frontend. So fällt ein umbenanntes Feld bereits bei der Entwicklung auf." },
         { title: "Die Beschriftung in beiden Sprachen finden", body: "Eine Suche nach dem englischen Feldnamen geht auf einer arabischen Seite ins Leere. Deshalb verwendet der Assistent denselben Übersetzungsschlüssel wie das Formular. So findet er das angezeigte Feld auch auf Arabisch." },
-        { title: "Antworten und Zugriffsrechte prüfen", body: "Ich habe die Werkzeuge auf Produkthilfe und Navigation beschränkt. Zugriff erhält die Verwaltung einer Zeitschrift, wenn der Assistent für sie aktiviert ist. Ich habe Prüfungen für Quellenangaben, Zugriff und fachfremde Fragen ergänzt. Bei der Freigabe bestanden 311 Integrationstests in 13 Testsuiten, unter anderem zu Zeitschrifteneinstellungen und zur API des Assistenten." },
+        { title: "Antworten und Zugriffsrechte prüfen", body: "Ich habe die Werkzeuge auf Produkthilfe und Navigation beschränkt. Zugriff erhält die Verwaltung einer Zeitschrift, wenn der Assistent für sie aktiviert ist. Ich habe Prüfungen für Quellenangaben, Zugriff und fachfremde Fragen ergänzt." },
       ],
     },
     troweb: {

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, BookOpen, ChevronDown, ScanLine } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, ChevronDown, ScanLine } from "lucide-react";
 import { AiGuideVideo } from "@/components/ai-guide-video";
 import { AcademyArchitecture } from "@/components/academy-architecture";
 import { CaseViews } from "@/components/case-views";
 import { ProjectImage } from "@/components/project-grid";
 import { QualityPaper } from "@/components/quality-paper";
 import { QualityPipeline, QualityResults } from "@/components/quality-pipeline";
-import { ekbPullRequests, projects, videoQualityPaper } from "@/lib/content";
+import { ekbGuideValidation, ekbPullRequests, projects, videoQualityPaper } from "@/lib/content";
 import { getLocale, getPortfolio, type Messages } from "@/lib/i18n";
 import { localizedPath } from "@/lib/locales";
 import { pageMetadata } from "@/lib/seo";
@@ -54,7 +54,7 @@ function CaseSections({ sections }: { sections: readonly { title: string; body: 
 
 function GuideWalkthrough({ example }: { example: Messages["work"]["guideExample"] }) {
   return (
-    <figure className="guide-walkthrough">
+    <figure id="guide-demo" className="guide-walkthrough">
       <figcaption className="eyebrow">{example.caption}</figcaption>
       <AiGuideVideo label={example.caption} />
       <blockquote>{example.question}</blockquote>
@@ -69,6 +69,30 @@ function GuideWalkthrough({ example }: { example: Messages["work"]["guideExample
         </div>
       </details>
     </figure>
+  );
+}
+
+function GuideValidation({ copy, locale }: { copy: Messages["work"]["guideCase"]; locale: string }) {
+  const numbers = new Intl.NumberFormat(locale);
+  const metrics = [
+    { label: copy.articles, count: ekbGuideValidation.bilingualArticles },
+    { label: copy.tests, count: ekbGuideValidation.passingIntegrationTests },
+    { label: copy.suites, count: ekbGuideValidation.integrationSuites },
+  ];
+
+  return (
+    <section className="guide-validation" aria-labelledby="guide-validation-title">
+      <h2 id="guide-validation-title">{copy.validation}</h2>
+      <dl>
+        {metrics.map(({ label, count }) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{numbers.format(count)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>{copy.scope}</p>
+    </section>
   );
 }
 
@@ -109,6 +133,11 @@ export default async function CasePage({ params }: CasePageProps) {
   const { locale, messages: { work }, project, relatedProject } = await getCaseStudy(params);
   if (!project) notFound();
   const isGuide = project.slug === "ekb-ai-guide";
+  const relatedCaseLink = relatedProject && (
+    <Link href={localizedPath(locale, `/work/${relatedProject.slug}`)} className="related-case text-link">
+      {relatedProject.title}<ArrowUpRight size={18} aria-hidden="true" />
+    </Link>
+  );
 
   return (
     <div className="light-section">
@@ -121,21 +150,31 @@ export default async function CasePage({ params }: CasePageProps) {
           </p>
           <h1>{project.title}<span>.</span></h1>
           <p>{project.summary}</p>
+          {isGuide && (
+            <a href="#guide-demo" className="button button-light">
+              {work.guideCase.demo}<ArrowDown size={16} aria-hidden="true" />
+            </a>
+          )}
         </header>
-        {relatedProject ? (
+        {project.slug === "ekb" ? (
           <>
-            {isGuide && <GuideWalkthrough example={work.guideExample} />}
-            {project.slug === "ekb" && <JournalLeadership copy={work.journalLeadership} locale={locale} />}
-            <Link href={localizedPath(locale, `/work/${relatedProject.slug}`)} className="related-case text-link">
-              {relatedProject.title}<ArrowUpRight size={18} aria-hidden="true" />
-            </Link>
+            <JournalLeadership copy={work.journalLeadership} locale={locale} />
+            {relatedCaseLink}
           </>
-        ) : project.slug === "ashti" ? <AcademyArchitecture locale={locale} /> : project.slug === "lc-bvqa" ? <QualityPipeline copy={work.qualityPipeline} /> : <ProjectImage slug={project.slug} alt={project.slug in work.artwork ? work.artwork[project.slug as keyof typeof work.artwork] : ""} wide />}
+        ) : !isGuide && (project.slug === "ashti" ? <AcademyArchitecture locale={locale} /> : project.slug === "lc-bvqa" ? <QualityPipeline copy={work.qualityPipeline} /> : <ProjectImage slug={project.slug} alt={project.slug in work.artwork ? work.artwork[project.slug as keyof typeof work.artwork] : ""} wide />)}
         <dl className="case-facts">
           <div><dt className="eyebrow">{work.role}</dt><dd>{project.role}</dd></div>
           <div><dt className="eyebrow">{work.stack}</dt><dd><bdi>{project.stack.join(" · ")}</bdi></dd></div>
         </dl>
-        {isGuide ? <CaseSections sections={[...project.experience, ...project.engineering]} /> : <CaseViews
+        {isGuide ? (
+          <>
+            <CaseSections sections={project.experience.slice(0, 1)} />
+            <GuideWalkthrough example={work.guideExample} />
+            <CaseSections sections={[...project.experience.slice(1), ...project.engineering]} />
+            <GuideValidation copy={work.guideCase} locale={locale} />
+            {relatedCaseLink}
+          </>
+        ) : <CaseViews
           labels={{ details: work.details, view: work.view, experience: work.experience, engineering: work.engineering }}
           experience={<>
             {project.slug === "ekb" && <ManuscriptWorkflow workflow={work.manuscriptWorkflow} />}

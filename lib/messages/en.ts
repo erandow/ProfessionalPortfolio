@@ -41,7 +41,7 @@ export const en = {
     scroll: "Scroll down",
     portfolio: "Portfolio",
     selectedWork: "Selected work",
-    aiGuideLink: "AI help for journal administrators",
+    aiGuideLink: "Read the EKB AI Guide case study",
     workAlt: "Illustration of Erfan Asadi typing at a desk with a laptop and an open sketchbook",
     career: "Career",
     experience: "Experience",
@@ -102,6 +102,14 @@ export const en = {
         { title: "Predict quality", detail: "A support vector regressor estimates the mean viewer rating." },
       ],
       paper: "Research paper",
+    },
+    guideCase: {
+      demo: "Watch the 25-second demo",
+      validation: "Content and release validation",
+      articles: "help articles available in English and Arabic",
+      tests: "passing integration tests",
+      suites: "integration test suites",
+      scope: "The release run included journal settings and the AI Guide API.",
     },
     guideExample: {
       caption: "AI Guide walkthrough",

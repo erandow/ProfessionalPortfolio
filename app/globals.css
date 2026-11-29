@@ -645,6 +645,37 @@ h2 > span { color: var(--accent); }
 .guide-destination { display: grid; justify-items: start; gap: .65rem; margin-top: 1rem; padding: 1.2rem; border-inline-start: 3px solid var(--accent); background: var(--ink); }
 .guide-destination p { color: var(--muted); font-size: .9rem; }
 .guide-destination strong { display: flex; align-items: center; gap: .55rem; color: var(--accent); }
+.case-study[data-project="ekb-ai-guide"] .guide-walkthrough {
+  margin-block: 1.75rem .35rem;
+}
+.guide-validation {
+  margin-block-start: 2rem;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  border-block-start: 3px solid var(--paper-accent);
+  border-radius: .25rem .25rem .75rem .75rem;
+  background: var(--card);
+}
+.guide-validation h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); line-height: 1.2; }
+.guide-validation dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1rem 1.5rem;
+  margin-block: 1.2rem;
+}
+.guide-validation dl > div {
+  display: flex;
+  flex-direction: column;
+  padding-block-start: .65rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--paper-accent) 35%, transparent);
+}
+.guide-validation dd {
+  order: -1;
+  color: var(--paper-accent);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.1;
+}
+.guide-validation dt, .guide-validation p { color: var(--soft-ink); }
 .case-study .related-case { display: inline-flex; align-items: center; gap: .5rem; margin-block: 1rem .5rem; color: var(--paper-accent); }
 .manuscript-workflow { margin-block: 1.6rem .3rem; padding: clamp(1rem, 3vw, 2rem); border-radius: .75rem; background: var(--card); }
 .manuscript-workflow h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.04em; }

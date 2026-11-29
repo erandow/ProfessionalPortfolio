@@ -17,6 +17,12 @@ export const ekbPullRequests = {
   reviewedForOtherAuthors: 204,
 } as const;
 
+export const ekbGuideValidation = {
+  bilingualArticles: 19,
+  passingIntegrationTests: 311,
+  integrationSuites: 13,
+} as const;
+
 export const projects = [
   {
     slug: "ekb",
@@ -65,7 +71,7 @@ export const projects = [
     engineering: [
       { title: "Keeping directions in sync with the interface", body: "I used a shared registry of pages, menu entries and settings to connect answers to real destinations. Tests compare the registry with the routes and translated labels in the frontend. A renamed field can be caught during development before it leaves the guide pointing at an old label." },
       { title: "Highlighting the right field in Arabic", body: "A highlight that searches for the English field name misses its target on an Arabic page. I made the guide look up the label using the same translation key as the form. The answer can point to the control in the language the administrator sees." },
-      { title: "Checking what the guide can answer", body: "I scoped the tools to product help and navigation, with journal administrators getting access when their journal is enabled. I added checks for citations, access and questions outside that scope. The release validation recorded 311 passing integration tests across 13 suites, including journal settings and the guide API." },
+      { title: "Checking what the guide can answer", body: "I scoped the tools to product help and navigation, with journal administrators getting access when their journal is enabled. I added checks for citations, access and questions outside that scope." },
     ],
   },
   {

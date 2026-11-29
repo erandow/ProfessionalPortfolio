@@ -30,7 +30,7 @@ export const messages: Messages = {
     tagline: "Une ingénierie rigoureuse.", taglineEmphasis: "Un esprit joueur.",
     viewWork: "Voir les projets", welcome: "Bienvenue !", scroll: "Défiler vers le bas",
     portfolio: "Portfolio", selectedWork: "Projets sélectionnés",
-    aiGuideLink: "Un assistant IA pour les équipes éditoriales",
+    aiGuideLink: "Lire l’étude de cas du guide IA d’EKB",
     workAlt: "Illustration d’Erfan Asadi travaillant sur un ordinateur portable à côté d’un carnet ouvert",
     career: "Parcours", experience: "Expérience",
     experienceAlt: "Illustration d’Erfan Asadi présentant un tableau de projet à son équipe au bureau",
@@ -52,6 +52,14 @@ export const messages: Messages = {
     all: "Toutes les études de cas", read: "Lire l’étude de cas", readFor: "Lire l’étude de cas de {project}",
     role: "Rôle", stack: "Technologies", details: "Détails de l’étude de cas", view: "Vue de l’étude de cas",
     experience: "Expérience", engineering: "Côté technique",
+    guideCase: {
+      demo: "Voir la démo de 25 secondes",
+      validation: "Contenus et validation de la version",
+      articles: "articles d’aide disponibles en anglais et en arabe",
+      tests: "tests d’intégration réussis",
+      suites: "suites de tests d’intégration",
+      scope: "La validation de la version a couvert notamment les réglages des revues et l’API du guide IA.",
+    },
     guideExample: {
       caption: "Exemple du guide IA",
       question: "Où fixer la longueur maximale d’un résumé ?",
@@ -194,7 +202,7 @@ export const content: ContentTranslation = {
       engineering: [
         { title: "Suivre les évolutions de l’interface", body: "Un répertoire partagé des pages, menus et réglages relie chaque indication à sa destination. Des tests le comparent aux routes et aux libellés traduits de l’interface. Ils permettent de détecter un champ renommé pendant le développement." },
         { title: "Pointer vers le bon libellé en arabe", body: "Sur une page en arabe, rechercher le nom anglais d’un champ ne permet pas de le repérer. Le guide retrouve le libellé à partir de la même clé de traduction que le formulaire et peut ainsi montrer le champ dans la langue affichée." },
-        { title: "Vérifier le périmètre des réponses", body: "J’ai limité les outils à la documentation et à la navigation. Le guide est accessible aux administrateurs des revues pour lesquelles il est activé. J’ai ajouté des vérifications des citations, des droits d’accès et des questions hors périmètre. La validation de la version a enregistré 311 tests d’intégration réussis dans 13 suites couvrant notamment les réglages des revues et l’API du guide." },
+        { title: "Vérifier le périmètre des réponses", body: "J’ai limité les outils à la documentation et à la navigation. Le guide est accessible aux administrateurs des revues pour lesquelles il est activé. J’ai ajouté des vérifications des citations, des droits d’accès et des questions hors périmètre." },
       ],
     },
     troweb: {
