@@ -909,35 +909,109 @@ html:lang(de) .page-heading h1 { hyphens: auto; }
 .hobby-controls .icon-button:hover { color: var(--paper-accent); background: var(--paper); }
 [dir="rtl"] .hobby-controls svg { transform: scaleX(-1); }
 
+.recommendations {
+  background: radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 50%), var(--paper);
+}
+
 .recommendation-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
-  margin-block-start: 2rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.85rem, 2vw, 1.35rem);
+  margin-block-start: clamp(1.5rem, 4vw, 2.8rem);
   padding: 0;
   list-style: none;
 }
 
 .recommendation-card {
-  padding: 1.25rem;
-  border: 1px solid currentColor;
-  border-radius: 0.75rem;
+  grid-column: span 2;
+  min-width: 0;
+  padding: clamp(1.1rem, 2.4vw, 1.9rem);
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--paper-accent) 21%, transparent);
+  border-radius: 1.15rem;
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.recommendation-card:nth-last-child(-n+2) {
+  grid-column: span 3;
 }
 
 .recommendation-author {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-block-end: 0.75rem;
+  gap: .85rem;
+  margin-block-end: 1rem;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--paper-accent) 18%, transparent);
 }
 
 .recommendation-avatar {
-  display: grid;
   flex: none;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
+  width: 3.5rem;
+  height: 3.5rem;
   border-radius: 50%;
-  background: color-mix(in srgb, currentColor 10%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, var(--card));
   object-fit: cover;
+}
+
+.recommendation-byline {
+  flex: 1;
+  min-width: 0;
+}
+
+.recommendation-byline h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.recommendation-byline p,
+.recommendation-summary-label {
+  color: var(--paper-accent);
+  font-size: .8rem;
+  font-weight: 650;
+}
+
+.recommendation-byline p { margin-block-start: .2rem; }
+.recommendation-summary-label { margin-block-end: .25rem; }
+.recommendation-mark { flex: none; align-self: flex-start; color: var(--paper-accent); }
+.recommendation-text {
+  color: var(--soft-ink);
+  line-height: 1.65;
+  text-align: start;
+  white-space: pre-line;
+}
+
+.recommendation-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .45rem;
+  margin-block-start: .65rem;
+  color: var(--paper-accent);
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.recommendation-action:hover { text-decoration: underline; text-underline-offset: .2em; }
+.recommendation-action svg { flex: none; }
+.recommendation-action::-webkit-details-marker { display: none; }
+.recommendation-less,
+.recommendation-details[open] .recommendation-more { display: none; }
+.recommendation-details[open] .recommendation-less { display: inline; }
+.recommendation-details[open] summary svg { transform: rotate(180deg); }
+.recommendation-continuation { margin-block-start: .45rem; }
+[dir="rtl"] a.recommendation-action svg { transform: scaleX(-1); }
+
+@media (max-width: 1050px) {
+  .recommendation-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recommendation-card,
+  .recommendation-card:nth-last-child(-n+2) { grid-column: auto; }
+  .recommendation-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .recommendation-list { grid-template-columns: minmax(0, 1fr); }
 }
