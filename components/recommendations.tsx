@@ -1,35 +1,67 @@
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown, Quote } from "lucide-react";
+import { Quote } from "lucide-react";
+import { RecommendationDialog } from "@/components/recommendation-dialog";
 import type { Locale } from "@/lib/locales";
 
 const recommendationLabels = {
-  en: { title: "Recommendations", summary: "Summary", read: "Read the full recommendation on LinkedIn", more: "Show more", less: "Show less", teammate: "Former teammate", classmate: "Former classmate" },
-  fr: { title: "Recommandations", summary: "Résumé", read: "Lire la recommandation complète sur LinkedIn", more: "Voir plus", less: "Voir moins", teammate: "Ancien collègue", classmate: "Ancien camarade d’études" },
-  fa: { title: "توصیه‌نامه‌ها", summary: "خلاصه", read: "خواندن متن کامل در لینکدین", more: "نمایش بیشتر", less: "نمایش کمتر", teammate: "هم‌تیمی سابق", classmate: "هم‌دانشگاهی سابق" },
-  ar: { title: "التوصيات", summary: "ملخّص", read: "اقرأ التوصية كاملة على LinkedIn", more: "عرض المزيد", less: "عرض أقل", teammate: "زميل عمل سابق", classmate: "زميل دراسة سابق" },
-  de: { title: "Empfehlungen", summary: "Zusammenfassung", read: "Vollständige Empfehlung auf LinkedIn lesen", more: "Mehr anzeigen", less: "Weniger anzeigen", teammate: "Ehemaliger Teamkollege", classmate: "Ehemaliger Kommilitone" },
+  en: {
+    title: "Recommendations", more: "Show more", close: "Close recommendation",
+    teammate: "Current teammate", formerTeammate: "Former teammate · We still meet to share knowledge",
+    classmate: "Former classmate",
+  },
+  fr: {
+    title: "Recommandations", more: "Voir plus", close: "Fermer la recommandation",
+    teammate: "Collègue actuel", formerTeammate: "Ancien collègue · Nous nous retrouvons encore pour partager nos connaissances",
+    classmate: "Ancien camarade d’études",
+  },
+  fa: {
+    title: "توصیه‌نامه‌ها", more: "نمایش بیشتر", close: "بستن توصیه‌نامه",
+    teammate: "هم‌تیمی فعلی", formerTeammate: "هم‌تیمی سابق · هنوز همدیگر را می‌بینیم و از هم یاد می‌گیریم",
+    classmate: "هم‌دانشگاهی سابق",
+  },
+  ar: {
+    title: "التوصيات", more: "عرض المزيد", close: "إغلاق التوصية",
+    teammate: "زميل حالي في الفريق", formerTeammate: "زميل سابق في الفريق · ما زلنا نلتقي ونتبادل المعرفة",
+    classmate: "زميل دراسة سابق",
+  },
+  de: {
+    title: "Empfehlungen", more: "Mehr anzeigen", close: "Empfehlung schließen",
+    teammate: "Aktueller Teamkollege", formerTeammate: "Ehemaliger Teamkollege · Wir treffen uns weiterhin zum Wissensaustausch",
+    classmate: "Ehemaliger Kommilitone",
+  },
 };
 
 type Recommendation = {
   name: string;
   portrait: string;
-  relationship: "teammate" | "classmate";
-} & ({ quote: string; continuation?: string } | { summary: string });
-
-const publicLinkedInProfile = "https://ir.linkedin.com/in/erandow";
+  relationship: "teammate" | "formerTeammate" | "classmate";
+  quote: string;
+  continuation?: string;
+};
 
 const recommendations: Recommendation[] = [
   {
     name: "Alireza Hariri",
     portrait: "alireza-hariri",
     relationship: "teammate",
-    summary: "Alireza highlights Erfan’s work on React and Remix applications, especially his attention to rendering speed and usability. He credits Erfan with improving frontend standards and making it easier for engineers to join the team and contribute. He also notes Erfan’s composure and ownership when difficult problems arise.",
+    quote: "I’ve had the pleasure of working with Erfan, and I can confidently say he is an outstanding Senior Front-End Developer with deep expertise in React and Remix.",
+    continuation: [
+      "Erfan consistently demonstrates a strong ability to build high-performance, scalable front-end applications suitable for large, complex products. He pays exceptional attention to application performance, rendering efficiency, and overall user experience, and his work has had a clear, measurable impact on the stability and speed of the products he’s contributed to.",
+      "One of Erfan’s standout strengths is his focus on Developer Experience (DX). He has played a key role in improving front-end architecture, establishing standards, and introducing tools and best practices that significantly improved code quality, maintainability, and team productivity. These efforts made onboarding smoother and enabled teams to move faster while maintaining a high bar for quality.",
+      "In addition to his technical excellence, Erfan brings strong soft skills that set him apart at a senior level. He handles complex challenges calmly and effectively under pressure, approaches problems with a clear and structured mindset, and consistently takes ownership when things are difficult. He communicates clearly, collaborates well across teams, and earns trust through reliability and thoughtful decision-making.",
+      "Erfan would be a strong asset to any large organization seeking a senior front-end engineer who combines technical depth, performance-driven thinking, and maturity in high-impact environments.",
+    ].join("\n\n"),
   },
   {
     name: "Mohammad Kiyan",
     portrait: "mohammad-kiyan",
-    relationship: "teammate",
-    summary: "Mohammad worked with Erfan on Troweb for over a year and a half. He describes Erfan as dependable under pressure, interested in bringing new tools and ideas to the team, and open to colleagues’ suggestions when working through technical decisions.",
+    relationship: "formerTeammate",
+    quote: "Working with a friend can be challenging for many people, but true professionals know how to clearly separate friendship from responsibility. Erfan does this exceptionally well.",
+    continuation: [
+      "I had the opportunity to work closely with Erfan for over a year and a half on the Troweb product, and throughout this time he consistently demonstrated reliability, focus, and strong ownership. He brings confidence and calm to the team, especially when facing complex technical challenges or high-pressure situations. His problem-solving approach gives the team reassurance, and he can be trusted to deliver effective solutions even under pressure.",
+      "Erfan is deeply committed to continuous learning and keeps his knowledge up to date. He regularly introduces new technologies, frameworks, and concepts from different areas, which has a direct and positive impact on the product and the team’s technical direction.",
+      "Just as importantly, Erfan is an excellent listener and a strong collaborator. He values suggestions and ideas from others and creates an environment where everyone can comfortably contribute. Working with him makes it easy to brainstorm, refine ideas, and reach well-structured, optimized solutions together.",
+    ].join("\n\n"),
   },
   {
     name: "Amirmahdi Khosravi Tabrizi",
@@ -67,56 +99,35 @@ export function Recommendations({ locale }: { locale: Locale }) {
       <div className="shell section-space">
         <h2 id="recommendations-title">{labels.title}<span>.</span></h2>
         <ul className="recommendation-list">
-          {recommendations.map((recommendation) => {
-            const { name, portrait, relationship } = recommendation;
-            return (
-              <li key={name} className="recommendation-card">
-                <div className="recommendation-author">
-                  <Image
-                    className="recommendation-avatar"
-                    src={`/recommendations/${portrait}.webp`}
-                    width={56}
-                    height={56}
-                    alt=""
-                  />
-                  <div className="recommendation-byline">
-                    <h3><bdi>{name}</bdi></h3>
-                    <p>{labels[relationship]}</p>
-                  </div>
-                  {"quote" in recommendation && (
-                    <Quote className="recommendation-mark" size={24} aria-hidden="true" />
-                  )}
+          {recommendations.map(({ name, portrait, relationship, quote, continuation }) => (
+            <li key={name} className="recommendation-card">
+              <div className="recommendation-author">
+                <Image
+                  className="recommendation-avatar"
+                  src={`/recommendations/${portrait}.webp`}
+                  width={56}
+                  height={56}
+                  alt=""
+                />
+                <div className="recommendation-byline">
+                  <h3><bdi>{name}</bdi></h3>
+                  <p>{labels[relationship]}</p>
                 </div>
-                {"quote" in recommendation ? (
-                  <>
-                    <blockquote className="recommendation-text" lang="en" dir="ltr">{recommendation.quote}</blockquote>
-                    {recommendation.continuation && (
-                      <details className="recommendation-details">
-                        <summary className="recommendation-action">
-                          <span className="recommendation-more">{labels.more}</span>
-                          <span className="recommendation-less">{labels.less}</span>
-                          <span className="sr-only"> · <bdi>{name}</bdi></span>
-                          <ChevronDown size={16} aria-hidden="true" />
-                        </summary>
-                        <blockquote className="recommendation-text recommendation-continuation" lang="en" dir="ltr">
-                          {recommendation.continuation}
-                        </blockquote>
-                      </details>
-                    )}
-                  </>
-                ) : (
-                  <>
-                    <p className="recommendation-summary-label">{labels.summary}</p>
-                    <p className="recommendation-text" lang="en" dir="ltr">{recommendation.summary}</p>
-                    <a className="recommendation-action" href={publicLinkedInProfile}>
-                      {labels.read}<span className="sr-only"> · <bdi>{name}</bdi></span>
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
-                  </>
-                )}
-              </li>
-            );
-          })}
+                <Quote className="recommendation-mark" size={24} aria-hidden="true" />
+              </div>
+              <blockquote className="recommendation-text" lang="en" dir="ltr">{quote}</blockquote>
+              {continuation && (
+                <RecommendationDialog
+                  name={name}
+                  portrait={`/recommendations/${portrait}.webp`}
+                  relationship={labels[relationship]}
+                  text={`${quote}\n\n${continuation}`}
+                  moreLabel={labels.more}
+                  closeLabel={labels.close}
+                />
+              )}
+            </li>
+          ))}
         </ul>
       </div>
     </section>
