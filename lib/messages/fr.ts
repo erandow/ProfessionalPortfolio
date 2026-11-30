@@ -98,6 +98,31 @@ export const messages: Messages = {
       ],
       paper: "Article de recherche",
     },
+    journalCase: {
+      goal: "NotionWave m’a confié la migration de la plateforme de revues de la Banque égyptienne du savoir après une première tentative qui n’avait pas abouti. Les échéances approchaient. Je devais faire passer les revues à une console repensée tout en permettant aux auteurs et aux équipes éditoriales de poursuivre leur travail.",
+      ledLabel: "Ce que j’ai piloté",
+      led: "Une équipe de quatre ingénieurs frontend. J’ai défini les conventions des composants, relu chaque pull request frontend et vérifié les parcours avec les équipes produit et backend.",
+      builtLabel: "Ce que j’ai développé",
+      built: "Les parcours de soumission et de révision des auteurs, les outils d’évaluation et de publication, et l’intégralité du guide IA d’EKB. J’ai aussi développé la page publique des éditeurs et les parcours d’authentification, adapté les outils du secrétariat de rédaction et ajouté des fonctionnalités de superadministration.",
+      platform: {
+        heading: "Guide IA et fonctionnalités de la plateforme",
+        guide: { title: "Guide IA d’EKB", body: "J’ai développé le guide bilingue dans le tableau de bord des revues et dans l’API. Il répond aux questions des administrateurs à partir de la documentation et les dirige vers le réglage pertinent." },
+        publishers: { title: "Page publique des éditeurs", body: "J’ai développé la page des éditeurs du site public, avec un annuaire qui montre la place de chaque division dans son organisation." },
+        superadmin: { title: "Tableau de bord de superadministration", body: "J’ai développé plusieurs fonctionnalités du tableau de bord de superadministration." },
+        authentication: { title: "Frontend d’authentification", body: "J’ai développé la logique et les écrans de connexion, d’inscription et de récupération du mot de passe. On peut demander un courriel de réinitialisation ou un nouveau lien si le précédent a expiré." },
+      },
+      details: "Autres détails de mise en œuvre",
+      rollout: { title: "Pourquoi l’espace auteur est sorti en premier", body: "Nous avons d’abord repris la page d’accueil, puis commencé à transférer la console des revues de PHP vers Next.js sous /new. Les données des revues étaient déjà en place. Nous avons mis la console en production rôle par rôle, en commençant par les auteurs, qui représentaient la majorité des utilisateurs. Dès la première version, ils retrouvaient toutes leurs fonctionnalités dans une interface repensée." },
+      specs: { title: "Du comportement de l’ancien système aux modules testés", body: "L’ancienne application n’avait ni gestion de versions ni documentation. Nous nous sommes servis de l’IA pour suivre chaque fonctionnalité dans le code PHP et rédiger une spécification, puis l’avons fait valider par un spécialiste du système. Nous avons découpé les spécifications validées en tâches, pratiqué le développement piloté par les tests côté frontend et backend, puis comparé le comportement des modules terminés à celui de l’application en service." },
+      agents: { title: "Ce que nos agents de validation Claude ont repéré", body: "Nous avons créé deux types d’agents Claude pour la validation. Certains comparaient le code des deux applications pour repérer les scénarios manquants. Les autres rédigeaient des scénarios de test à partir de l’ancienne application et les vérifiaient dans la nouvelle à l’aide d’un navigateur. Ces vérifications ont révélé une étape manquante. Les auteurs devaient voir les règles de soumission avant de commencer leur dépôt. Nous avons ajouté cette étape à la nouvelle console." },
+    },
+    journalOutcome: {
+      method: "La page publique envoyait au navigateur les traductions de toute l’application. J’ai limité le catalogue envoyé au navigateur aux rubriques utilisées par la page. J’ai aussi fait afficher le contenu principal par le serveur pendant le chargement des annonces et des revues associées.",
+      change: "de données de traduction anglaise en moins",
+      scope: "Page d’accueil publique de la revue",
+      before: "Avant",
+      after: "Après",
+    },
     journalLeadership: {
       heading: "Développement et revue de code",
       date: "Bilan du dépôt au 24 novembre 2026",
@@ -109,9 +134,10 @@ export const messages: Messages = {
     manuscriptWorkflow: {
       title: "Les espaces que j’ai développés",
       stages: [
-        { role: "Auteur", task: "Un formulaire pour déclarer les coauteurs, joindre les fichiers et déposer le reçu de paiement. L’auteur peut reprendre un brouillon, soumettre une révision et renvoyer les épreuves." },
-        { role: "Évaluateur", task: "Une boîte de réception des invitations, les questionnaires de la revue et des notes enregistrées automatiquement. Les responsables de l’évaluation peuvent comparer les avis précédents en rédigeant le leur." },
-        { role: "Éditeur", task: "La gestion des volumes et numéros, la préparation des articles et la file des articles sous presse. L’éditeur peut modifier leur ordre, publier un numéro et exporter son fichier XML pour PubMed." },
+        { role: "Auteur", action: "Soumettre et réviser un manuscrit", task: "Un formulaire pour déclarer les coauteurs, joindre les fichiers et déposer le reçu de paiement. L’auteur peut reprendre un brouillon, soumettre une révision et renvoyer les épreuves." },
+        { role: "Secrétariat de rédaction", action: "Gérer les paramètres de la revue", task: "Le secrétariat de rédaction gère les sujets, les questions d’évaluation et les membres du comité de rédaction de sa revue." },
+        { role: "Évaluateur", action: "L’évaluer au fil des relectures", task: "Une boîte de réception des invitations, les questionnaires de la revue et des notes enregistrées automatiquement. Les responsables de l’évaluation peuvent comparer les avis précédents en rédigeant le leur." },
+        { role: "Éditeur", action: "Préparer l’article et publier le numéro", task: "La gestion des volumes et numéros, la préparation des articles et la file des articles sous presse. L’éditeur peut modifier leur ordre, publier un numéro et exporter son fichier XML pour PubMed." },
       ],
     },
     artwork: {
@@ -172,8 +198,6 @@ export const content: ContentTranslation = {
       summary: "Je dirige quatre ingénieurs qui reconstruisent en Next.js la plateforme de revues de la Banque égyptienne du savoir. Je relis chaque pull request frontend. J’ai développé les parcours de soumission et de révision des auteurs, l’espace d’évaluation des manuscrits et les outils qui permettent aux éditeurs de publier un article accepté.",
       role: "Responsable technique frontend chez NotionWave",
       experience: [
-        { title: "Piloter la migration", body: "Chez NotionWave, je dirige quatre ingénieurs frontend. Nous transférons un parcours à la fois de PHP vers Next.js sous /new pour assurer la continuité du travail des revues. Je définis les conventions de nos composants et vérifie avec les équipes produit et backend que les nouveaux écrans respectent les pratiques éditoriales." },
-        { title: "Reconstituer les règles de l’ancien système", body: "Le système précédent avait été développé sans gestion de versions ni documentation. Pour migrer les parcours de PHP vers Next.js, mon équipe s’aide de l’IA pour suivre leur déroulement dans le code et en rédiger les spécifications. Une grande partie du travail consiste à vérifier ces spécifications dans l’application, surtout lorsqu’un détail change ce que voit un administrateur." },
         { title: "Accès aux comptes et annuaire des éditeurs", body: "J’ai refondu la connexion et la récupération du mot de passe autour de composants communs et permis de demander un nouveau lien après expiration. Une revue pouvant dépendre de plusieurs éditeurs, j’ai ajouté la gestion de ces liens et affiché dans l’annuaire public les organismes dont relève chaque division." },
         { title: "Du premier dépôt aux épreuves corrigées", body: "J’ai développé le tableau de bord des auteurs et le parcours de soumission, de la saisie des coauteurs au dépôt des fichiers et au contrôle final. Le premier enregistrement valide crée le brouillon, qui est réutilisé en cas de nouvelle tentative. Après la décision, l’auteur retrouve son manuscrit et les commentaires de la rédaction. Un second formulaire que j’ai développé adapte la réponse au statut du manuscrit pour renvoyer des épreuves, fournir une pièce ou répondre à une correction éditoriale." },
         { title: "Évaluer un manuscrit sur plusieurs cycles", body: "J’ai développé le parcours du rapporteur, de l’invitation au questionnaire, aux pièces jointes et à la recommandation finale. Le rapporteur écrit dans deux champs distincts pour la rédaction et pour l’auteur. Le formulaire enregistre les deux automatiquement. J’ai ajouté pour les responsables de l’évaluation un panneau qui affiche les avis précédents à côté du rapport en cours, en respectant les règles de l’API sur l’identité des rapporteurs." },
@@ -183,7 +207,6 @@ export const content: ContentTranslation = {
         { title: "Des critères de revue pour l’équipe", body: "Au début de la migration, j’ai remis Storybook en service, ajouté des exemples de composants partagés et rédigé les critères de revue du frontend. Lors de l’ajout du tri sur 22 pages de listes du rédacteur en chef, j’ai vérifié les colonnes autorisées par l’API et demandé un test de contrat pour détecter tout écart futur." },
         { title: "Deux langues pour une même API", body: "Orval génère notre client React Query à partir d’OpenAPI. Après le passage à l’arabe, le formulaire pouvait encore afficher les types de manuscrits en anglais. J’ai intégré la langue active à la clé de cache et ajouté un test de régression sur le formulaire." },
         { title: "Conserver les versions archivées", body: "Pour déposer une révision, les auteurs devaient supprimer le fichier principal. J’ai permis son remplacement direct tout en préservant les copies archivées par la rédaction pour comparaison. Des tests d’intégration vérifient les dépôts simultanés et le contenu des archives." },
-        { title: "Alléger la page publique des revues", body: "La page envoyait au navigateur les traductions de toute l’application. En limitant le catalogue aux rubriques utilisées, j’ai ramené les messages anglais de 432 à 51 Ko. Le serveur affiche le contenu principal pendant le chargement des annonces et des revues associées." },
         { title: "Retrouver les erreurs du navigateur", body: "Les erreurs du navigateur étaient difficiles à rapprocher des incidents de l’API. J’ai intégré les journaux structurés du navigateur et du serveur Next.js au flux Elasticsearch existant, en masquant les données sensibles." },
         { title: "Accélérer les contrôles de code", body: "Le lint frontend pouvait dépasser dix minutes. Le profilage a mis en évidence un composant PDF tiers minifié, un contrôle de formatage en double et des tests qui chargeaient toutes les clés de traduction. Après correction, ma mesure locale est passée à 106 secondes à froid en mode performance et à 3 ou 4 secondes avec le cache." },
       ],

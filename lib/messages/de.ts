@@ -98,6 +98,31 @@ export const messages: Messages = {
       ],
       paper: "Fachartikel",
     },
+    journalCase: {
+      goal: "NotionWave übertrug mir die Migration der Zeitschriftenplattform der Egyptian Knowledge Bank, nachdem ein früherer Anlauf gescheitert war. Die Fristen rückten näher. Ich sollte die Zeitschriften auf eine neu gestaltete Konsole umstellen, während Autoren und Redaktionen weiterarbeiten konnten.",
+      ledLabel: "Was ich geleitet habe",
+      led: "Ein Team aus vier Frontend-Entwicklern. Ich legte Komponentenstandards fest, prüfte jeden Frontend-Pull-Request und überprüfte die Abläufe mit den Produkt- und Backend-Teams.",
+      builtLabel: "Was ich entwickelt habe",
+      built: "Die Abläufe für Einreichung und Überarbeitung, die Werkzeuge für Begutachtung und Veröffentlichung und den vollständigen EKB-KI-Assistenten. Dazu kamen die öffentliche Verlagsseite, die Anmeldung und Registrierung, Anpassungen für die Redaktion und Funktionen für die Superadministration.",
+      platform: {
+        heading: "KI-Assistent und Plattformfunktionen",
+        guide: { title: "EKB-KI-Assistent", body: "Ich entwickelte den zweisprachigen Assistenten sowohl im Dashboard der Zeitschriften als auch in der API. Er beantwortet Fragen anhand der Produktdokumentation und führt die Verwaltung zur passenden Einstellung." },
+        publishers: { title: "Öffentliche Verlagsseite", body: "Ich entwickelte die Verlagsseite des öffentlichen Webauftritts. Ihr Verzeichnis zeigt, wo die einzelnen Verlagsabteilungen in ihrer Organisation angesiedelt sind." },
+        superadmin: { title: "Dashboard für die Superadministration", body: "Ich implementierte mehrere Funktionen im Dashboard für die Superadministration." },
+        authentication: { title: "Frontend für die Authentifizierung", body: "Ich implementierte die Ansichten und Frontend-Logik für Anmeldung, Registrierung und Passwortwiederherstellung. Nutzer können eine E-Mail zum Zurücksetzen des Passworts anfordern und bei einem abgelaufenen Link einen neuen anfordern." },
+      },
+      details: "Weitere Details zur Umsetzung",
+      rollout: { title: "Warum der Autorenbereich zuerst online ging", body: "Wir überarbeiteten zuerst die Startseite und begannen dann, die Zeitschriftenkonsole unter /new von PHP nach Next.js zu übertragen. Die Zeitschriftendaten lagen bereits vor. Wir schalteten die Konsole Rolle für Rolle frei und begannen mit den Autoren, weil sie die Mehrheit der Nutzer ausmachten. In der ersten Version standen ihnen alle bisherigen Funktionen in einer neu gestalteten Oberfläche zur Verfügung." },
+      specs: { title: "Vom Verhalten des Altsystems zu getesteten Modulen", body: "Für die Altanwendung gab es weder Versionskontrolle noch Dokumentation. Wir verfolgten jede Funktion mithilfe von KI im PHP-Code, entwarfen eine Spezifikation und ließen sie von einem Systemexperten prüfen. Wir teilten die bestätigten Spezifikationen in Aufgaben auf, setzten im Frontend und Backend auf testgetriebene Entwicklung und verglichen die fertigen Module mit der laufenden Altanwendung." },
+      agents: { title: "Was unsere Claude-Agenten bei der Prüfung fanden", body: "Wir entwickelten zwei Arten von Claude-Agenten zur Validierung. Die einen verglichen den alten mit dem neuen Code, um fehlende Szenarien zu finden. Die anderen leiteten Testszenarien aus der Altanwendung ab und prüften sie im Browser in der neuen Anwendung. Dabei fiel ein fehlender Schritt auf. Autoren sollten vor der Einreichung die Regeln zur Manuskripteinreichung sehen. Wir ergänzten diesen Schritt in der neuen Konsole." },
+    },
+    journalOutcome: {
+      method: "Die öffentliche Startseite übertrug die Übersetzungen der gesamten Anwendung. Ich begrenzte den an den Browser gesendeten Katalog auf die tatsächlich genutzten Bereiche. Den ersten Seitenabschnitt ließ ich auf dem Server rendern, während Anzeigen und verwandte Zeitschriften luden.",
+      change: "weniger englische Übersetzungsdaten",
+      scope: "Öffentliche Startseite der Zeitschrift",
+      before: "Vorher",
+      after: "Nachher",
+    },
     journalLeadership: {
       heading: "Entwicklung und Code-Review",
       date: "Stand des Repositorys am 24. November 2026",
@@ -109,9 +134,10 @@ export const messages: Messages = {
     manuscriptWorkflow: {
       title: "Die von mir entwickelten Arbeitsbereiche",
       stages: [
-        { role: "Autorenschaft", task: "Ein Formular für Mitautoren, Dateien und Zahlungsbelege. Autoren können einen Entwurf fortsetzen, eine Überarbeitung einreichen und Korrekturfahnen zurücksenden." },
-        { role: "Begutachtung", task: "Ein Postfach für Einladungen, zeitschriftenspezifische Fragebögen und automatisch gespeicherte Notizen. Verantwortliche Gutachter können frühere Bewertungen beim Schreiben ihres eigenen Gutachtens vergleichen." },
-        { role: "Verlag", task: "Verwaltung von Bänden und Ausgaben, Artikelbearbeitung und eine Liste der Beiträge im Druck. Verlage können die Reihenfolge ändern, eine Ausgabe veröffentlichen und ihre PubMed-XML-Datei exportieren." },
+        { role: "Autorenschaft", action: "Ein Manuskript einreichen und überarbeiten", task: "Ein Formular für Mitautoren, Dateien und Zahlungsbelege. Autoren können einen Entwurf fortsetzen, eine Überarbeitung einreichen und Korrekturfahnen zurücksenden." },
+        { role: "Redaktion", action: "Zeitschrifteneinstellungen verwalten", task: "Die Redaktion verwaltet die Themen, Bewertungsfragen und Mitglieder des Redaktionsbeirats ihrer Zeitschrift." },
+        { role: "Begutachtung", action: "Es in mehreren Runden begutachten", task: "Ein Postfach für Einladungen, zeitschriftenspezifische Fragebögen und automatisch gespeicherte Notizen. Verantwortliche Gutachter können frühere Bewertungen beim Schreiben ihres eigenen Gutachtens vergleichen." },
+        { role: "Verlag", action: "Den Artikel vorbereiten und die Ausgabe veröffentlichen", task: "Verwaltung von Bänden und Ausgaben, Artikelbearbeitung und eine Liste der Beiträge im Druck. Verlage können die Reihenfolge ändern, eine Ausgabe veröffentlichen und ihre PubMed-XML-Datei exportieren." },
       ],
     },
     artwork: {
@@ -172,8 +198,6 @@ export const content: ContentTranslation = {
       summary: "Ich leite vier Frontend-Entwickler beim Umbau der Zeitschriftenplattform der Egyptian Knowledge Bank mit Next.js. Ich prüfe jeden Frontend-Pull-Request. Ich habe die Einreichung und Überarbeitung für Autoren, den Arbeitsbereich für Gutachter und die Werkzeuge entwickelt, mit denen Verlage angenommene Beiträge veröffentlichen.",
       role: "Technischer Leiter für Frontend-Entwicklung bei NotionWave",
       experience: [
-        { title: "Den Umbau leiten", body: "Bei NotionWave leite ich vier Frontend-Entwickler. Wir übertragen einzelne Arbeitsabläufe von PHP nach Next.js unter /new, damit die Redaktionen während des Umbaus weiterarbeiten können. Ich lege Komponentenstandards fest und gleiche neue Ansichten mit dem Produkt- und Backend-Team anhand bestehender Abläufe ab." },
-        { title: "Das Verhalten des Altsystems rekonstruieren", body: "Das bisherige Zeitschriftensystem wurde ohne Versionskontrolle und Dokumentation entwickelt. Bei der Migration von PHP zu Next.js nutzt mein Team KI, um Abläufe im alten Code nachzuvollziehen und in Spezifikationen festzuhalten. Viel Arbeit steckt im Abgleich mit der laufenden Anwendung, besonders wenn ein kleines Detail verändert, was die Zeitschriftenverwaltung sieht." },
         { title: "Kontozugang und Verlagsverzeichnis", body: "Ich habe Anmeldung und Passwortwiederherstellung auf gemeinsame Formularkomponenten umgestellt. Bei einem abgelaufenen Link lässt sich direkt ein neuer anfordern. Da eine Zeitschrift mehrere Verlage haben kann, habe ich die Zuordnung zu mehreren Organisationen ermöglicht und im öffentlichen Verzeichnis die übergeordneten Stellen jeder Abteilung sichtbar gemacht." },
         { title: "Von der ersten Einreichung bis zur korrigierten Druckfahne", body: "Ich entwickelte das Autoren-Dashboard und den Einreichungsassistenten mit Angaben zu Mitautoren, Datei-Upload und abschließender Prüfung. Der erste gültige Speichervorgang legt den Entwurf an. Ein erneuter Versuch verwendet denselben Entwurf. Nach der Entscheidung können Autoren das Manuskript mit den Anmerkungen der Redaktion erneut öffnen. Ein zweiter von mir entwickelter Assistent bestimmt anhand des Manuskriptstatus, ob eine korrigierte Druckfahne, ein Dokument oder eine redaktionelle Korrektur benötigt wird." },
         { title: "Begutachtung über mehrere Runden", body: "Ich entwickelte den Ablauf von der Einladung über Fragebogen und Anhänge bis zur abschließenden Empfehlung. Für Notizen an die Redaktion und an die Autoren gibt es getrennte Felder. Das Formular speichert beide automatisch. Für die leitenden und abschließenden Gutachter ergänzte ich eine Vergleichsansicht. Sie können frühere Bewertungen neben dem eigenen Entwurf lesen. Welche Namen sichtbar sind, richtet sich nach den Vorgaben der API." },
@@ -183,7 +207,6 @@ export const content: ContentTranslation = {
         { title: "Gemeinsame Kriterien für Code-Reviews", body: "Zu Beginn der Migration nahm ich Storybook wieder in Betrieb, ergänzte Beispiele für gemeinsame Komponenten und schrieb die Frontend-Review-Checkliste. Als 22 Listenseiten der Chefredaktion eine Sortierfunktion erhielten, glich ich die zulässigen Spalten mit der API ab. Ich bat um einen Vertragstest, der künftige Abweichungen zwischen Frontend und API erkennt." },
         { title: "Eine API für zwei Sprachen", body: "Orval erzeugt unseren React-Query-Client aus OpenAPI. Nach dem Wechsel ins Arabische zeigte das Formular Manuskripttypen teilweise weiter auf Englisch an. Ich habe die aktive Sprache in den Cache-Schlüssel aufgenommen und einen Regressionstest für die Einreichung ergänzt." },
         { title: "Manuskripte ersetzen und frühere Fassungen erhalten", body: "Für eine Überarbeitung musste zunächst die Hauptdatei gelöscht werden. Ich habe den direkten Austausch der aktiven Datei ermöglicht. Von der Redaktion archivierte Vergleichsfassungen bleiben erhalten. Integrationstests prüfen gleichzeitige Uploads und den Inhalt der Archive." },
-        { title: "Weniger Daten für die öffentliche Startseite", body: "Die Startseite übertrug die Übersetzungen der gesamten Anwendung. Ich habe den Katalog auf die benötigten Bereiche begrenzt und so die englischen Texte von 432 KB auf 51 KB reduziert. Der erste Seitenabschnitt wird auf dem Server gerendert, während Anzeigen und verwandte Zeitschriften laden." },
         { title: "Fehler im Frontend nachvollziehen", body: "Browserfehler ließen sich nur schwer mit API-Fehlern in Verbindung bringen. Ich habe strukturierte Protokolle von Browser und Next.js-Server in den bestehenden Elasticsearch-Datenstrom integriert und sensible Angaben vor der Übertragung maskiert." },
         { title: "Schnellere Rückmeldung beim Linting", body: "Das Frontend-Linting dauerte teils über zehn Minuten. Beim Profiling fand ich eine minifizierte PDF-Bibliothek, doppelte Formatierungsprüfungen und Tests, die sämtliche Übersetzungsschlüssel luden. Nach der Anpassung maß ich lokal im Leistungsmodus 106 Sekunden ohne Cache und mit warmem Cache drei bis vier Sekunden." },
       ],

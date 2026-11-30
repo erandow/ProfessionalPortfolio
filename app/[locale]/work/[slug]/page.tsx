@@ -8,7 +8,7 @@ import { CaseViews } from "@/components/case-views";
 import { ProjectImage } from "@/components/project-grid";
 import { QualityPaper } from "@/components/quality-paper";
 import { QualityPipeline, QualityResults } from "@/components/quality-pipeline";
-import { ekbGuideValidation, ekbPullRequests, projects, videoQualityPaper } from "@/lib/content";
+import { ekbGuideValidation, ekbHomepageMessages, ekbPullRequests, projects, videoQualityPaper } from "@/lib/content";
 import { getLocale, getPortfolio, type Messages } from "@/lib/i18n";
 import { localizedPath } from "@/lib/locales";
 import { pageMetadata } from "@/lib/seo";
@@ -109,6 +109,28 @@ function ManuscriptWorkflow({ workflow }: { workflow: Messages["work"]["manuscri
   );
 }
 
+function JournalOutcome({ copy, locale }: { copy: Messages["work"]["journalOutcome"]; locale: string }) {
+  const { beforeKb, afterKb } = ekbHomepageMessages;
+  const size = new Intl.NumberFormat(locale, { style: "unit", unit: "kilobyte" });
+  const percent = new Intl.NumberFormat(locale, { style: "percent" });
+
+  return (
+    <section className="journal-outcome" aria-labelledby="journal-outcome-heading">
+      <div>
+        <h2 id="journal-outcome-heading" className="eyebrow">{copy.scope}</h2>
+        <p className="journal-outcome-change">
+          <strong><bdi>{percent.format((beforeKb - afterKb) / beforeKb)}</bdi></strong>{" "}{copy.change}
+        </p>
+        <dl>
+          <div><dt>{copy.before}</dt><dd><bdi>{size.format(beforeKb)}</bdi></dd></div>
+          <div><dt>{copy.after}</dt><dd><bdi>{size.format(afterKb)}</bdi></dd></div>
+        </dl>
+      </div>
+      <p className="journal-outcome-method">{copy.method}</p>
+    </section>
+  );
+}
+
 function JournalLeadership({ copy, locale }: { copy: Messages["work"]["journalLeadership"]; locale: string }) {
   const numbers = new Intl.NumberFormat(locale);
   return (
@@ -133,6 +155,14 @@ export default async function CasePage({ params }: CasePageProps) {
   const { locale, messages: { work }, project, relatedProject } = await getCaseStudy(params);
   if (!project) notFound();
   const isGuide = project.slug === "ekb-ai-guide";
+  const isJournal = project.slug === "ekb";
+  const journal = work.journalCase;
+  const caseFacts = (
+    <dl className="case-facts">
+      {!isJournal && <div><dt className="eyebrow">{work.role}</dt><dd>{project.role}</dd></div>}
+      <div><dt className="eyebrow">{work.stack}</dt><dd><bdi>{project.stack.join(" · ")}</bdi></dd></div>
+    </dl>
+  );
   const relatedCaseLink = relatedProject && (
     <Link href={localizedPath(locale, `/work/${relatedProject.slug}`)} className="related-case text-link">
       {relatedProject.title}<ArrowUpRight size={18} aria-hidden="true" />
@@ -142,31 +172,57 @@ export default async function CasePage({ params }: CasePageProps) {
   return (
     <div className="light-section">
       <article className="shell section-space case-study" data-project={project.slug}>
-        <header className="page-heading">
-          <Link href={localizedPath(locale, "/work")} className="text-link">{work.all}</Link>
-          <p className="eyebrow section-kicker project-meta">
-            <span>{project.category} / <bdi>{project.name}</bdi></span>
-            {"badge" in project && <span className="project-badge">{work[project.badge]}</span>}
-          </p>
-          <h1>{project.title}<span>.</span></h1>
-          <p>{project.summary}</p>
-          {isGuide && (
-            <a href="#guide-demo" className="button button-light">
-              {work.guideCase.demo}<ArrowDown size={16} aria-hidden="true" />
-            </a>
+        <header className={isJournal ? "page-heading journal-case-intro" : "page-heading"}>
+          <div>
+            <Link href={localizedPath(locale, "/work")} className="text-link">{work.all}</Link>
+            <p className="eyebrow section-kicker project-meta">
+              <span>{project.category} / <bdi>{project.name}</bdi></span>
+              {"badge" in project && <span className="project-badge">{work[project.badge]}</span>}
+            </p>
+            <h1>{project.title}<span>.</span></h1>
+            {isJournal && <p className="journal-role">{project.role}</p>}
+            <p>{isJournal ? journal.goal : project.summary}</p>
+            {isGuide && (
+              <a href="#guide-demo" className="button button-light">
+                {work.guideCase.demo}<ArrowDown size={16} aria-hidden="true" />
+              </a>
+            )}
+          </div>
+          {isJournal && (
+            <dl className="journal-ownership">
+              <div><dt className="eyebrow">{journal.ledLabel}</dt><dd>{journal.led}</dd></div>
+              <div><dt className="eyebrow">{journal.builtLabel}</dt><dd>{journal.built}</dd></div>
+            </dl>
           )}
         </header>
-        {project.slug === "ekb" ? (
+        {!isJournal && !isGuide && (project.slug === "ashti" ? <AcademyArchitecture locale={locale} /> : project.slug === "lc-bvqa" ? <QualityPipeline copy={work.qualityPipeline} /> : <ProjectImage slug={project.slug} alt={project.slug in work.artwork ? work.artwork[project.slug as keyof typeof work.artwork] : ""} wide />)}
+        {!isJournal && caseFacts}
+        {isJournal ? (
           <>
+            <CaseSections sections={[journal.rollout]} />
+            <ManuscriptWorkflow workflow={work.manuscriptWorkflow} />
+            <section className="case-block journal-platform" aria-labelledby="journal-platform-heading">
+              <h2 id="journal-platform-heading">{journal.platform.heading}</h2>
+              <dl>
+                <div>
+                  <dt>{journal.platform.guide.title}</dt>
+                  <dd><p>{journal.platform.guide.body}</p>{relatedCaseLink}</dd>
+                </div>
+                {[journal.platform.publishers, journal.platform.superadmin, journal.platform.authentication].map(({ title, body }) => (
+                  <div key={title}><dt>{title}</dt><dd><p>{body}</p></dd></div>
+                ))}
+              </dl>
+            </section>
+            <CaseSections sections={[journal.specs, journal.agents]} />
             <JournalLeadership copy={work.journalLeadership} locale={locale} />
-            {relatedCaseLink}
+            <details className="journal-details">
+              <summary>{journal.details}<ChevronDown size={20} aria-hidden="true" /></summary>
+              <JournalOutcome copy={work.journalOutcome} locale={locale} />
+              <CaseSections sections={[...project.experience, ...project.engineering]} />
+              {caseFacts}
+            </details>
           </>
-        ) : !isGuide && (project.slug === "ashti" ? <AcademyArchitecture locale={locale} /> : project.slug === "lc-bvqa" ? <QualityPipeline copy={work.qualityPipeline} /> : <ProjectImage slug={project.slug} alt={project.slug in work.artwork ? work.artwork[project.slug as keyof typeof work.artwork] : ""} wide />)}
-        <dl className="case-facts">
-          <div><dt className="eyebrow">{work.role}</dt><dd>{project.role}</dd></div>
-          <div><dt className="eyebrow">{work.stack}</dt><dd><bdi>{project.stack.join(" · ")}</bdi></dd></div>
-        </dl>
-        {isGuide ? (
+        ) : isGuide ? (
           <>
             <CaseSections sections={project.experience.slice(0, 1)} />
             <GuideWalkthrough example={work.guideExample} />
@@ -177,7 +233,6 @@ export default async function CasePage({ params }: CasePageProps) {
         ) : <CaseViews
           labels={{ details: work.details, view: work.view, experience: work.experience, engineering: work.engineering }}
           experience={<>
-            {project.slug === "ekb" && <ManuscriptWorkflow workflow={work.manuscriptWorkflow} />}
             <CaseSections sections={project.experience} />
             {"npmPackage" in project && (
               <pre className="typewriter-example" dir="ltr"><code>{`import { useTypeWriter } from "${project.npmPackage}";

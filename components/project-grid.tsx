@@ -39,12 +39,13 @@ export function ProjectGrid({ locale, projects, labels, featureEkb = false }: {
     <div className="project-grid">
       {projects.map((project) => {
         const featured = featureEkb && project.slug === "ekb";
-        const hasVideo = featured || project.slug === "ekb-ai-guide";
+        const hasVideo = project.slug === "ekb-ai-guide";
+        const hasMedia = featured || hasVideo;
         return (
-          <article className={hasVideo ? "project-card project-media-card" : "project-card"} data-project={project.slug} data-featured={featured || undefined} key={project.slug}>
+          <article className={hasMedia ? "project-card project-media-card" : "project-card"} data-project={project.slug} data-featured={featured || undefined} key={project.slug}>
             {hasVideo && <AiGuideVideo label={labels.guideExample.caption} />}
-            <Link href={localizedPath(locale, `/work/${project.slug}`)} className={hasVideo ? "project-media-link" : "project-link"}>
-              {!hasVideo && <ProjectImage slug={project.slug} />}
+            <Link href={localizedPath(locale, `/work/${project.slug}`)} className={hasMedia ? "project-media-link" : "project-link"}>
+              {!hasMedia && <ProjectImage slug={project.slug} />}
               <div className="project-copy">
                 <p className="eyebrow project-meta">
                   {featured ? <bdi>{project.name}</bdi> : project.category}
@@ -55,6 +56,16 @@ export function ProjectGrid({ locale, projects, labels, featureEkb = false }: {
                 <span className="project-action"><span aria-hidden="true">{labels.read}</span><ArrowUpRight size={17} aria-hidden="true" /><span className="sr-only">{labels.readFor.replace("{project}", project.name)}</span></span>
               </div>
             </Link>
+            {featured && (
+              <figure className="project-workflow">
+                <figcaption>{labels.manuscriptWorkflow.title}</figcaption>
+                <ol role="list">
+                  {labels.manuscriptWorkflow.stages.map(({ role, action }) => (
+                    <li key={role}><strong>{role}</strong><span>{action}</span></li>
+                  ))}
+                </ol>
+              </figure>
+            )}
           </article>
         );
       })}

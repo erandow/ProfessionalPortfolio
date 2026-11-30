@@ -17,6 +17,8 @@ export const ekbPullRequests = {
   reviewedForOtherAuthors: 204,
 } as const;
 
+export const ekbHomepageMessages = { beforeKb: 432, afterKb: 51 } as const;
+
 export const ekbGuideValidation = {
   bilingualArticles: 19,
   passingIntegrationTests: 311,
@@ -36,8 +38,6 @@ export const projects = [
     url: null,
     linkLabel: null,
     experience: [
-      { title: "Leading the migration", body: "At NotionWave, I lead four frontend engineers. We move one workflow at a time from PHP to Next.js under /new so journals can keep working during the rebuild. I set component standards and work with product and backend engineers to check the new screens against the workflows editors already know." },
-      { title: "Reconstructing the old system", body: "The previous journal system was built without version control or documentation. As we migrate workflows from PHP to Next.js, we use AI to follow each workflow through the PHP code and write down its behavior as a spec. Checking those specs takes a substantial share of our time and energy. We work through the flow in the old application to confirm what an administrator actually sees." },
       { title: "Account access and the publisher directory", body: "I rebuilt sign-in and password recovery around shared form components and added a way to request a fresh reset link after one expires. A journal can have several publishers, so I built controls for linking multiple organizations and made the public directory show where each division sits in the hierarchy." },
       { title: "From first submission to corrected proof", body: "I built the author dashboard and submission wizard, including co-author details, file uploads and the final check before submission. The first valid save creates the draft, and a retry reuses it. After the decision, the author can reopen the manuscript with the editor’s feedback. I built a second wizard that reads the manuscript status and asks for the right response, whether that is a corrected proof, a required document or an editorial correction." },
       { title: "Reviewing a manuscript across rounds", body: "I built the reviewer’s path from the invitation through the questionnaire, attachments and final recommendation. Reviewers write separate notes for the editor and the author. The form saves both automatically. For chief and final reviewers, I added a comparison panel so they can read earlier evaluations beside the one they are writing. The panel follows the API’s visibility rules for reviewer identities." },
@@ -47,7 +47,6 @@ export const projects = [
       { title: "Giving the team a review standard", body: "Early in the migration I restored Storybook, added examples for shared controls and wrote the frontend review checklist. I used it when reviewing changes across the application. For example, when sorting was added to 22 editor-in-chief list pages, I checked the allowed columns against the API and asked for a contract test so the two implementations could not silently drift." },
       { title: "One API, two interface languages", body: "Orval generates our React Query client from OpenAPI. After a switch to Arabic, the submission form could still show manuscript types in English because both languages shared a cache entry. I included the active locale in the cache key and added a regression test for the wizard." },
       { title: "Replacing a file across review rounds", body: "Authors had to delete the main manuscript before uploading a revision. I made replacement update the active attachment in place while preserving the copies the editor had archived for comparison. Integration tests cover overlapping uploads and verify that the archived file contents survive." },
-      { title: "A smaller public journal homepage", body: "The public page sent readers translations for the entire application. I limited the client catalogue to the sections those pages use, taking the English messages from 432 KB to 51 KB. I also rendered the opening content on the server so readers can see it while ads and related journals load." },
       { title: "Finding frontend failures", body: "Browser errors were hard to trace alongside API failures. I added structured, redacted logs from the browser and Next.js server to the existing Elasticsearch stream so the team can investigate both sides of a request." },
       { title: "Getting lint feedback in seconds", body: "A frontend lint run could exceed ten minutes. Profiling led me to a minified third-party PDF worker, duplicate formatting checks and tests that loaded every translation key. After those changes, my local benchmark took 106 seconds cold in performance mode and 3–4 seconds with a warm cache." },
     ],

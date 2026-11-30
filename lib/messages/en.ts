@@ -34,8 +34,8 @@ export const en = {
   },
   home: {
     intro: "Frontend tech lead and AI product engineer.",
-    tagline: "Serious engineering.",
-    taglineEmphasis: "Playful thinking.",
+    tagline: "A closer look.",
+    taglineEmphasis: "A clearer path.",
     viewWork: "View work",
     welcome: "Welcome!",
     scroll: "Scroll down",
@@ -121,6 +121,31 @@ export const en = {
       field: "Abstract Maximum Words",
       hint: "The administrator chooses the limit and saves the change.",
     },
+    journalCase: {
+      goal: "NotionWave asked me to take over the Egyptian Knowledge Bank’s journal platform migration after an earlier attempt fell short. With deadlines approaching, I needed to move journals to a redesigned console and keep their existing workflows available during the transition.",
+      ledLabel: "What I led",
+      led: "Four frontend engineers. I set component standards, reviewed every frontend pull request, and verified workflows with product and backend engineers.",
+      builtLabel: "What I built",
+      built: "Author submission and revision flows, reviewer and publishing tools, and the complete EKB AI Guide. I also built the public publishers page and authentication flows, adapted Editorial Office tools, and added superadmin features.",
+      platform: {
+        heading: "AI Guide and platform features",
+        guide: { title: "EKB AI Guide", body: "I built the bilingual guide across the journal dashboard and API. It answers administrators’ questions from product documentation and takes them to the relevant setting." },
+        publishers: { title: "Public publishers page", body: "I built the publishers page for the public landing site, including a directory that shows where each publisher division fits in the organization." },
+        superadmin: { title: "Superadmin dashboard", body: "I implemented several features in the superadmin dashboard." },
+        authentication: { title: "Authentication frontend", body: "I implemented the frontend logic and pages for sign-in, sign-up, and password recovery, including requesting a reset email and asking for a new link after it expires." },
+      },
+      details: "More implementation details",
+      rollout: { title: "Why we released the author console first", body: "We revised the landing page first, then began moving the Journal Console from PHP to Next.js under /new. The journal data was already in place. We released the console to production one role at a time and started with authors because they made up most of our users. Their first release kept every feature they had in the legacy console in a redesigned interface." },
+      specs: { title: "From legacy behavior to tested modules", body: "The legacy application had no version control or documentation. We used AI to trace each feature through the PHP code and draft a specification, then had a system expert confirm it. We broke the approved specs into tasks, used test-driven development in both the frontend and backend, and checked the finished modules against the running legacy application." },
+      agents: { title: "What our Claude validation agents caught", body: "We built two kinds of Claude agents for validation. Some compared the legacy and new code for missing scenarios. Others wrote test scenarios from the legacy application and used a browser to check them in the new one. The checks showed that the new console skipped the manuscript submission rules authors were supposed to see before they started. We restored that step." },
+    },
+    journalOutcome: {
+      method: "The public page sent readers translations for the entire application. I limited the catalogue sent to the browser to the sections the page actually used. I also rendered the opening content on the server so readers could see it while ads and related journals loaded.",
+      change: "less English translation data",
+      scope: "Public journal homepage",
+      before: "Before",
+      after: "After",
+    },
     journalLeadership: {
       heading: "Implementation and code review",
       date: "Repository totals through 24 November 2026",
@@ -132,9 +157,10 @@ export const en = {
     manuscriptWorkflow: {
       title: "The workspaces I built",
       stages: [
-        { role: "Author", task: "A submission wizard for co-authors, files and payment receipts. Authors can resume a draft, submit a revision and return galley proofs." },
-        { role: "Reviewer", task: "An invitation inbox, journal-specific questionnaires and autosaved notes. Chief and final reviewers can compare earlier evaluations while writing their own." },
-        { role: "Publisher", task: "Volume and issue management, article preparation and an in-press queue. Publishers can reorder articles, publish an issue and export its PubMed XML." },
+        { role: "Author", action: "Submit and revise a manuscript", task: "A submission wizard for co-authors, files and payment receipts. Authors can resume a draft, submit a revision and return galley proofs." },
+        { role: "Editorial Office", action: "Manage journal settings", task: "Editorial staff can manage their journal’s subjects, evaluation questions and editorial board members." },
+        { role: "Reviewer", action: "Evaluate it across review rounds", task: "An invitation inbox, journal-specific questionnaires and autosaved notes. Chief and final reviewers can compare earlier evaluations while writing their own." },
+        { role: "Publisher", action: "Prepare the article and publish the issue", task: "Volume and issue management, article preparation and an in-press queue. Publishers can reorder articles, publish an issue and export its PubMed XML." },
       ],
     },
     artwork: {
