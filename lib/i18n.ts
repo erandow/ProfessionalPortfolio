@@ -8,9 +8,10 @@ export type Messages = typeof en;
 type TranslationEntries<T, Entry> = { [I in keyof T]: Entry };
 
 type CaseSection = { title: string; body: string };
+type Project = (typeof projects)[number];
 
 export type ContentTranslation = {
-  projects: Record<(typeof projects)[number]["slug"], {
+  projects: { [Slug in Project["slug"]]: {
     category: string;
     title: string;
     seoTitle?: string;
@@ -19,7 +20,8 @@ export type ContentTranslation = {
     linkLabel?: string;
     experience: CaseSection[];
     engineering: CaseSection[];
-  }>;
+    technologyUses: TranslationEntries<Extract<Project, { slug: Slug }>["stack"], string>;
+  } };
   experience: TranslationEntries<typeof experience, { role: string; period: string; detail: string }>;
   education: TranslationEntries<typeof education, { degree: string; institution: string; location: string; thesis: string; honor: string; teaching: string }>;
   publications: TranslationEntries<typeof publications, { venue: string; award: string | null; summary: string }>;
@@ -43,7 +45,15 @@ export async function getPortfolio(locale: Locale) {
   const content = translation?.content;
   return {
     messages: translation?.messages ?? en,
-    projects: projects.map((project) => ({ ...project, ...content?.projects[project.slug] })),
+    projects: projects.map((project) => {
+      const { technologyUses, seoTitle, ...copy } = content?.projects[project.slug] ?? {};
+      return {
+        ...project,
+        ...copy,
+        seoTitle: seoTitle ?? ("seoTitle" in project ? project.seoTitle : undefined),
+        stack: project.stack.map((item, index) => ({ ...item, use: technologyUses?.[index] ?? item.use })),
+      };
+    }),
     experience: experience.map((job, index) => ({ ...job, ...content?.experience[index] })),
     education: education.map((entry, index) => ({ ...entry, ...content?.education[index] })),
     publications: publications.map((paper, index) => ({ ...paper, ...content?.publications[index] })),

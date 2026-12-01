@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import * as Dialog from "@radix-ui/react-dialog";
-import { BookImage, BookOpen, FileText, FolderOpen, GraduationCap, House, Mail, Search, User, X } from "lucide-react";
+import { BookImage, BookOpen, Code2, FileText, FolderOpen, GraduationCap, House, Mail, Search, User, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import faceLogo from "@/assets/erfan-face.webp";
 import { profile, showHobbies } from "@/lib/content";
@@ -16,6 +16,7 @@ import { ThemeSelect } from "./theme-select";
 
 const links = [
   { href: "/work", label: "work", icon: FolderOpen },
+  { href: "/#technologies", label: "technologies", icon: Code2 },
   { href: "/#about", label: "about", icon: User },
   { href: "/#contact", label: "contact", icon: Mail },
 ] as const;

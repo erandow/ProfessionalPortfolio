@@ -25,6 +25,13 @@ export const ekbGuideValidation = {
   integrationSuites: 13,
 } as const;
 
+export const technologies = {
+  frontend: ["React", "Next.js", "React Router", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Material UI", "i18n / RTL"],
+  data: ["Node.js", "NestJS", "Flask", "REST", "OpenAPI", "Orval", "GraphQL", "urql", "React Query", "Strapi", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch"],
+  ai: ["Python", "LangChain", "LangGraph", "RAG", "Vertex AI", "Ollama", "PyTorch", "TensorFlow", "OpenCV", "CUDA", "scikit-learn"],
+  delivery: ["Docker", "Vite", "Storybook", "Playwright", "Vitest", "CI/CD", "BullMQ", "FFmpeg", "MinIO"],
+} as const;
+
 export const projects = [
   {
     slug: "ekb",
@@ -34,7 +41,13 @@ export const projects = [
     seoTitle: "Egyptian Knowledge Bank Journal Platform Rebuild",
     summary: "I lead four frontend engineers rebuilding the Egyptian Knowledge Bank’s journal platform in Next.js. I review every frontend pull request. I built the submission and revision flows for authors, the workspace where reviewers evaluate a manuscript, and the tools publishers use to turn an accepted paper into an article.",
     role: "Frontend Tech Lead at NotionWave",
-    stack: ["TypeScript", "React", "Next.js", "Tailwind CSS", "React Query", "Orval", "i18n / RTL", "NestJS", "Vertex AI", "Elasticsearch"],
+    stack: [
+      { names: ["Next.js", "React", "TypeScript"], use: "Next.js let us migrate legacy pages in stages. I built the submission, review and publishing workflows as typed React components." },
+      { names: ["Tailwind CSS", "i18n / RTL"], use: "Tailwind CSS styles the shared interface. The bilingual UI translates form labels and adapts layouts for right-to-left Arabic." },
+      { names: ["OpenAPI", "Orval", "React Query"], use: "Orval generates typed React Query hooks from the OpenAPI contract. I added the active language to query keys so the cache keeps English and Arabic form data separate." },
+      { names: ["Storybook"], use: "I restored Storybook and added examples so the team could review shared controls in isolation." },
+      { names: ["Elasticsearch", "NestJS", "Vertex AI"], use: "Elasticsearch receives redacted frontend logs. The platform’s AI Guide also uses Elasticsearch for document retrieval, NestJS for its API and Vertex AI for embeddings." },
+    ],
     url: null,
     linkLabel: null,
     experience: [
@@ -59,7 +72,11 @@ export const projects = [
     seoTitle: "An AI assistant for the Egyptian Knowledge Bank",
     summary: "I built a bilingual assistant for the Egyptian Knowledge Bank that finds an answer in the product documentation, cites the source and takes a journal administrator to the field they need.",
     role: "Frontend Tech Lead at NotionWave",
-    stack: ["TypeScript", "Next.js", "NestJS", "Elasticsearch", "Vertex AI"],
+    stack: [
+      { names: ["Next.js", "TypeScript"], use: "I built the streaming conversation panel in the Next.js dashboard. TypeScript defines the guide’s navigation targets so it can highlight the right control." },
+      { names: ["NestJS"], use: "The NestJS API handles chat requests, checks journal access and streams answers with citations and navigation targets." },
+      { names: ["Elasticsearch", "Vertex AI"], use: "Elasticsearch combines keyword matches with Vertex AI embeddings to retrieve reviewed documentation in the selected language." },
+    ],
     url: null,
     linkLabel: null,
     experience: [
@@ -81,7 +98,13 @@ export const projects = [
     title: "Building Troweb’s frontend and migrating it in stages",
     summary: "I led frontend development for Troweb, a workspace where people organize documents into collections and ask AI agents to work with them. I set up the new React application and used the Strangler Fig pattern to move chat into it while colleagues continued using the existing workspace.",
     role: "Frontend Tech Lead & AI Agent Developer",
-    stack: ["TypeScript", "React", "Remix", "React Router 7", "Vite", "Tailwind CSS", "GraphQL (urql)", "LangChain", "LangGraph", "Python", "Node.js", "MongoDB"],
+    stack: [
+      { names: ["React", "React Router 7", "TypeScript"], use: "I built the replacement frontend with typed React components and React Router routes and data loaders, then moved chat to it in stages." },
+      { names: ["Remix", "Vite", "Tailwind CSS", "Docker"], use: "I used Remix for the earlier route migration. For the new app, Vite builds the frontend, Tailwind CSS styles the UI and Docker packages the server-rendered app." },
+      { names: ["GraphQL", "urql", "Node.js", "MongoDB"], use: "The frontend uses urql to query GraphQL for workspace data and chat history. Node.js and MongoDB were part of the backend stack." },
+      { names: ["LangChain", "LangGraph", "Python"], use: "I used LangChain for document import and integrated Python agent workflows built with LangChain and LangGraph across GPT, Claude and Gemini." },
+      { names: ["Server-sent events", "i18next"], use: "I used server-sent events to stream replies and sources. i18next handles translations for the multilingual workspace, including right-to-left languages." },
+    ],
     url: "https://www.troweb.com/",
     linkLabel: "Visit Troweb",
     experience: [
@@ -107,7 +130,12 @@ export const projects = [
     title: "Building DoExam’s frontend from scratch",
     summary: "At NotionWave, I built the frontend for DoExam, a platform for large-scale international exams. My work on the TOEIC project covered the questions candidates saw, the logic that kept track of their answers, and the reports they received after grading.",
     role: "Frontend Developer",
-    stack: ["Next.js", "Material UI", "React", "TypeScript"],
+    stack: [
+      { names: ["Next.js", "React", "TypeScript"], use: "I used Next.js to structure the frontend and built typed React components for question formats, answer tracking and score reports." },
+      { names: ["Material UI", "i18n / RTL"], use: "I used Material UI to build exam screens and adapted the prompts, answer choices and controls for both English and right-to-left Persian." },
+      { names: ["GraphQL", "Node.js", "MongoDB"], use: "GraphQL was the platform’s API layer. Node.js and MongoDB were part of the backend supporting exams and reporting." },
+      { names: ["CDN"], use: "We cached encrypted question bundles on a CDN so candidates could download them ahead of the scheduled start." },
+    ],
     url: "https://www.doexam.com/en",
     linkLabel: "Visit DoExam",
     experience: [
@@ -129,7 +157,11 @@ export const projects = [
     title: "My first junior developer role at Lernito",
     summary: "I learned HTML and CSS on Lernito’s development team. I spent much of my time fixing bugs in the learning platform and connected it to Skyroom so teachers could create live classes from Lernito.",
     role: "Junior Web Developer",
-    stack: ["HTML", "CSS", "LiveScript", "React", "Node.js", "MongoDB"],
+    stack: [
+      { names: ["React", "HTML", "CSS"], use: "I fixed frontend bugs and built and styled components for plan management and class groups." },
+      { names: ["LiveScript", "Node.js", "MongoDB"], use: "I worked on features across the React and Node.js application. The team used LiveScript in its codebase and MongoDB as its database." },
+      { names: ["Skyroom"], use: "I integrated Skyroom so teachers could create a live classroom from Lernito." },
+    ],
     url: "https://lernito.com/",
     linkLabel: "Visit Lernito",
     experience: [
@@ -151,7 +183,11 @@ export const projects = [
     seoTitle: "LC-BVQA: Blind Video Quality Assessment",
     summary: "How closely can a model match the quality score viewers give a video? LC-BVQA estimates that score from the frames of the clip alone.",
     role: "Research & implementation",
-    stack: ["Python", "PyTorch", "CUDA", "OpenCV", "scikit-learn"],
+    stack: [
+      { names: ["PyTorch", "Python", "CUDA"], use: "I implemented the quality assessment pipeline in Python, using PyTorch for the Inception-v3 feature extractor and CUDA to run it on a GPU." },
+      { names: ["OpenCV"], use: "OpenCV reads the videos and extracts the frames that go into the model." },
+      { names: ["scikit-learn"], use: "I used scikit-learn to standardize features, fit a linear support vector regressor and run cross-validation." },
+    ],
     url: "https://github.com/erandow/LC-BVQA",
     linkLabel: "View source code",
     experience: [
@@ -172,7 +208,13 @@ export const projects = [
     title: "Building a Persian-language learning platform",
     summary: "I built the storefront and connected the services behind Ashti Academy, a Persian-language platform for cognitive skills and personal development. A learner can move from an article to a course preview, pay for a course and find its lessons again in their account.",
     role: "Full-stack developer",
-    stack: ["TypeScript", "React Router", "GraphQL", "Strapi", "PostgreSQL", "Python / Flask", "LangGraph", "BullMQ / Redis", "FFmpeg", "MinIO", "Docker Compose"],
+    stack: [
+      { names: ["React Router", "TypeScript", "GraphQL"], use: "The storefront uses typed React Router loaders to query the course catalogue through GraphQL." },
+      { names: ["Strapi", "PostgreSQL", "ZarinPal"], use: "Strapi manages content and commerce records in PostgreSQL. The server verifies ZarinPal payments before granting course access." },
+      { names: ["Python", "Flask", "LangGraph"], use: "A Python service exposes a Flask endpoint and uses LangGraph to match a learner’s questionnaire answers to catalogue topics." },
+      { names: ["BullMQ", "Redis", "FFmpeg", "MinIO"], use: "BullMQ queues transcodes in Redis. FFmpeg prepares HLS video, and MinIO stores the playlists and segments for playback." },
+      { names: ["Docker Compose", "Keycloak"], use: "Docker Compose coordinates the platform’s services. The stack also includes Keycloak configuration for identity management." },
+    ],
     url: null,
     linkLabel: null,
     experience: [
@@ -200,7 +242,11 @@ export const projects = [
     title: "A typing effect in a React hook",
     summary: "I built React Type Writer with Iman Akrami. Our hook types and erases a sequence of phrases, returning the text so a React component can display it in its own layout.",
     role: "Library co-author",
-    stack: ["React", "TypeScript", "Rollup"],
+    stack: [
+      { names: ["React"], use: "We built a custom hook whose effects time typing, erasing and cursor blinking. The hook returns text for the calling component to render." },
+      { names: ["TypeScript"], use: "TypeScript defines the hook’s options and return type, which we publish as declarations for consumers." },
+      { names: ["Rollup"], use: "Rollup builds the ES module and CommonJS packages we publish to npm." },
+    ],
     npmPackage: "@vegadev/react-type-writer",
     url: "https://github.com/erandow/react-type-writer",
     linkLabel: "View source code",

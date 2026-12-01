@@ -14,7 +14,8 @@ import { HobbyGallery } from "@/components/hobby-gallery";
 import { getHobbies } from "@/lib/hobbies";
 import { ProjectGrid } from "@/components/project-grid";
 import { Recommendations } from "@/components/recommendations";
-import { profile, showHobbies, videoQualityPaper } from "@/lib/content";
+import { TechnologyTags } from "@/components/technology-tags";
+import { profile, showHobbies, technologies, videoQualityPaper } from "@/lib/content";
 import { getLocale, getPortfolio } from "@/lib/i18n";
 import { localizedPath } from "@/lib/locales";
 import { pageMetadata } from "@/lib/seo";
@@ -95,6 +96,18 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             labels={m.work}
             featureEkb
           />
+        </div>
+      </section>
+
+      <section id="technologies" className="shell section-space technologies-section" aria-labelledby="technologies-title">
+        <h2 id="technologies-title">{m.technologies.title}<span>.</span></h2>
+        <div className="technology-groups">
+          {(Object.keys(technologies) as (keyof typeof technologies)[]).map((group) => (
+            <div className="technology-group" key={group}>
+              <h3>{m.technologies[group]}</h3>
+              <TechnologyTags names={technologies[group]} />
+            </div>
+          ))}
         </div>
       </section>
 

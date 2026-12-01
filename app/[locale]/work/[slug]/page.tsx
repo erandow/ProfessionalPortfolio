@@ -158,12 +158,6 @@ export default async function CasePage({ params }: CasePageProps) {
   const isGuide = project.slug === "ekb-ai-guide";
   const isJournal = project.slug === "ekb";
   const journal = work.journalCase;
-  const caseFacts = (
-    <dl className="case-facts">
-      {!isJournal && <div><dt className="eyebrow">{work.role}</dt><dd>{project.role}</dd></div>}
-      <div><dt className="eyebrow">{work.stack}</dt><dd><bdi>{project.stack.join(" · ")}</bdi></dd></div>
-    </dl>
-  );
   const relatedCaseLink = relatedProject && (
     <Link href={localizedPath(locale, `/work/${relatedProject.slug}`)} className="related-case text-link">
       {relatedProject.title}<ArrowUpRight size={18} aria-hidden="true" />
@@ -197,7 +191,23 @@ export default async function CasePage({ params }: CasePageProps) {
           )}
         </header>
         {!isJournal && !isGuide && (project.slug === "ashti" ? <AcademyArchitecture locale={locale} /> : project.slug === "lc-bvqa" ? <QualityPipeline copy={work.qualityPipeline} /> : <ProjectImage slug={project.slug} alt={project.slug in work.artwork ? work.artwork[project.slug as keyof typeof work.artwork] : ""} wide />)}
-        {!isJournal && caseFacts}
+        {!isJournal && (
+          <dl className="case-role">
+            <dt className="eyebrow">{work.role}</dt>
+            <dd>{project.role}</dd>
+          </dl>
+        )}
+        <section id="technologies" className="case-technologies" aria-labelledby="case-technologies-title">
+          <h2 id="case-technologies-title">{work.stack}</h2>
+          <dl>
+            {project.stack.map(({ names, use }) => (
+              <div key={names[0]}>
+                <dt><bdi dir="ltr">{names.join(" · ")}</bdi></dt>
+                <dd>{use}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
         {isJournal ? (
           <>
             <CaseSections sections={[journal.rollout]} />
@@ -221,7 +231,6 @@ export default async function CasePage({ params }: CasePageProps) {
               <summary>{journal.details}<ChevronDown size={20} aria-hidden="true" /></summary>
               <JournalOutcome copy={work.journalOutcome} locale={locale} />
               <CaseSections sections={[...project.experience, ...project.engineering]} />
-              {caseFacts}
             </details>
           </>
         ) : isGuide ? (

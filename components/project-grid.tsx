@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AiGuideVideo } from "./ai-guide-video";
+import { TechnologyTags } from "./technology-tags";
 import troweb from "@/assets/troweb.png";
 import doexam from "@/assets/DoExam.jpg";
 import lcbvqa from "@/assets/LCVQA.png";
@@ -53,6 +54,7 @@ export function ProjectGrid({ locale, projects, labels, featureEkb = false }: {
                 </p>
                 <h3>{featured ? project.title : <bdi>{project.name}</bdi>}</h3>
                 <p>{project.summary}</p>
+                <TechnologyTags names={project.stack.slice(0, 4).map(({ names: [name] }) => name)} />
                 <span className="project-action"><span aria-hidden="true">{labels.read}</span><ArrowUpRight size={17} aria-hidden="true" /><span className="sr-only">{labels.readFor.replace("{project}", project.name)}</span></span>
               </div>
             </Link>

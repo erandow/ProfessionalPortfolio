@@ -12,12 +12,19 @@ export const messages: Messages = {
   nav: {
     hobbies: "Loisirs",
     home: "Accueil", homeLabel: "Erfan Asadi, accueil", main: "Navigation principale",
-    work: "Projets", about: "À propos", contact: "Contact",
+    work: "Projets", technologies: "Tech", about: "À propos", contact: "Contact",
     education: "Formation", publications: "Publications", resumePdf: "CV au format PDF",
     language: "Langue", search: "Rechercher", searchLabel: "Rechercher des pages et des projets",
     palette: "Palette de commandes", close: "Fermer la palette de commandes",
     placeholder: "Rechercher des pages et des projets…", empty: "Aucune commande correspondante.",
     navigate: "Navigation", cases: "Études de cas",
+  },
+  technologies: {
+    title: "Les technologies que j’utilise",
+    frontend: "Frontend",
+    data: "API et données",
+    ai: "IA et vision par ordinateur",
+    delivery: "Infrastructure et tests",
   },
   hobbies: {
     description: "Un carnet de photos, de répliques de films et de notes du quotidien.",
@@ -50,7 +57,7 @@ export const messages: Messages = {
     description: "Une sélection d’études de cas d’Erfan Asadi sur les flux de travail avec des agents, le développement frontend et l’IA appliquée.",
     intro: "Découvrez les produits, mon rôle et les décisions techniques derrière chaque projet.",
     all: "Toutes les études de cas", read: "Lire l’étude de cas", readFor: "Lire l’étude de cas de {project}",
-    role: "Rôle", stack: "Technologies", details: "Détails de l’étude de cas", view: "Vue de l’étude de cas",
+    role: "Rôle", stack: "Technologies utilisées", details: "Détails de l’étude de cas", view: "Vue de l’étude de cas",
     experience: "Expérience", engineering: "Côté technique",
     guideCase: {
       demo: "Voir la démo de 25 secondes",
@@ -166,6 +173,13 @@ export const messages: Messages = {
 export const content: ContentTranslation = {
   projects: {
     ashti: {
+      technologyUses: [
+        "La boutique interroge le catalogue de cours via GraphQL à l’aide de chargeurs de données React Router typés en TypeScript.",
+        "Strapi gère les contenus et les données commerciales dans PostgreSQL. Le serveur vérifie les paiements ZarinPal avant d’accorder l’accès aux cours.",
+        "Un service Python expose un point d’accès Flask et utilise LangGraph pour associer les réponses au questionnaire à des thèmes du catalogue.",
+        "BullMQ gère la file de transcodage dans Redis. FFmpeg prépare les vidéos HLS, et MinIO stocke les listes de lecture et les segments à diffuser.",
+        "Docker Compose coordonne les services de la plateforme. L’environnement comprend aussi une configuration de Keycloak pour la gestion des identités.",
+      ],
       category: "Plateformes de formation",
       title: "Construire une plateforme de formation en persan",
       summary: "J’ai développé la boutique et relié les services d’Ashti Academy, une plateforme en persan consacrée aux aptitudes cognitives et au développement personnel. Un lecteur peut passer d’un article à un extrait de cours, acheter le cours et retrouver ses leçons dans son compte.",
@@ -189,6 +203,11 @@ export const content: ContentTranslation = {
       ],
     },
     typewriter: {
+      technologyUses: [
+        "Nous avons créé un hook React dont les effets rythment la saisie, l’effacement et le clignotement du curseur. Le composant appelant affiche le texte renvoyé.",
+        "TypeScript définit les options et le type de retour du hook. Nous publions ces déclarations pour les applications qui l’utilisent.",
+        "Rollup produit les paquets au format module ES et CommonJS que nous publions sur npm.",
+      ],
       category: "Logiciel libre",
       title: "Un effet de frappe avec un hook React",
       summary: "J’ai développé React Type Writer avec Iman Akrami. Notre hook saisit puis efface une suite de phrases et renvoie le texte pour que chaque composant React puisse choisir sa présentation.",
@@ -206,6 +225,13 @@ export const content: ContentTranslation = {
       linkLabel: "Voir le code source",
     },
     ekb: {
+      technologyUses: [
+        "Next.js nous a permis de migrer progressivement les anciennes pages. J’ai créé des composants React typés pour la soumission, l’évaluation et la publication.",
+        "Tailwind CSS assure la mise en forme de l’interface commune. L’interface bilingue traduit les libellés des formulaires et adapte la mise en page à l’écriture arabe de droite à gauche.",
+        "Orval génère des hooks React Query typés à partir du contrat OpenAPI. J’ai ajouté la langue active aux clés de requête afin de séparer les données de formulaire anglaises et arabes dans le cache.",
+        "J’ai rétabli Storybook et ajouté des exemples pour que l’équipe puisse examiner les contrôles communs de façon isolée.",
+        "Elasticsearch reçoit les journaux du frontend après masquage des données sensibles. Le guide IA utilise aussi Elasticsearch pour la recherche documentaire, NestJS pour son API et Vertex AI pour les représentations vectorielles.",
+      ],
       category: "Édition scientifique",
       title: "Piloter la refonte du frontend d’EKB",
       seoTitle: "Refonte de la plateforme de revues de la Banque égyptienne du savoir",
@@ -226,6 +252,11 @@ export const content: ContentTranslation = {
       ],
     },
     "ekb-ai-guide": {
+      technologyUses: [
+        "J’ai intégré au tableau de bord Next.js un panneau de conversation dont les réponses s’affichent au fil de leur génération. TypeScript définit les cibles de navigation pour que le guide puisse mettre en évidence le bon champ.",
+        "L’API NestJS traite les demandes, vérifie l’accès de la revue et diffuse les réponses avec leurs références et leurs cibles de navigation.",
+        "Elasticsearch combine les résultats par mots-clés avec les représentations vectorielles de Vertex AI pour retrouver la documentation validée dans la langue choisie.",
+      ],
       category: "IA pour l’administration des revues",
       title: "Comment j’ai développé le guide IA",
       seoTitle: "Un assistant IA pour la Banque égyptienne du savoir",
@@ -243,6 +274,13 @@ export const content: ContentTranslation = {
       ],
     },
     troweb: {
+      technologyUses: [
+        "J’ai construit le nouveau frontend avec des composants React typés, des routes et des chargeurs de données React Router. J’y ai ensuite transféré le chat progressivement.",
+        "J’ai utilisé Remix lors de la première migration des routes. Dans la nouvelle application, Vite compile le frontend, Tailwind CSS met en forme l’interface et Docker conditionne l’application rendue côté serveur.",
+        "Le frontend utilise urql pour interroger GraphQL sur les données de l’espace de travail et l’historique des conversations. Node.js et MongoDB faisaient partie du backend.",
+        "J’ai utilisé LangChain pour importer les documents et intégré des agents Python conçus avec LangChain et LangGraph pour GPT, Claude et Gemini.",
+        "J’ai utilisé les événements envoyés par le serveur pour diffuser les réponses et leurs sources. i18next gère les traductions de l’espace de travail multilingue, y compris les langues qui se lisent de droite à gauche.",
+      ],
       category: "IA agentique",
       title: "Construire le frontend de Troweb et le migrer par étapes",
       summary: "J’ai dirigé le développement frontend de Troweb, un espace où l’on classe des documents en collections et où des agents d’IA peuvent les exploiter. J’ai mis en place la nouvelle application React et appliqué le modèle Strangler Fig pour y transférer le chat pendant que mes collègues continuaient à utiliser l’espace existant.",
@@ -264,6 +302,12 @@ export const content: ContentTranslation = {
       ],
     },
     doexam: {
+      technologyUses: [
+        "J’ai structuré le frontend avec Next.js et créé des composants React typés pour les formats de questions, le suivi des réponses et les relevés de résultats.",
+        "J’ai utilisé Material UI pour les écrans d’examen et adapté les questions, les choix et les contrôles à l’anglais et au persan, qui se lit de droite à gauche.",
+        "GraphQL servait de couche API. Node.js et MongoDB faisaient partie du backend des examens et des rapports.",
+        "Nous avons mis en cache des lots de questions chiffrés sur un CDN afin que les candidats puissent les télécharger avant le début de l’examen.",
+      ],
       category: "Ingénierie frontend",
       title: "Construire le frontend de DoExam en partant de zéro",
       summary: "Chez NotionWave, j’ai créé le frontend de DoExam, une plateforme d’examens internationaux à grande échelle. Pour le projet TOEIC, j’ai développé les écrans de questions, la logique qui conservait les réponses pendant l’épreuve et les pages de résultats.",
@@ -282,6 +326,11 @@ export const content: ContentTranslation = {
       ],
     },
     lernito: {
+      technologyUses: [
+        "J’ai corrigé des bugs du frontend et conçu des composants pour la gestion des forfaits et des groupes de classe.",
+        "J’ai développé des fonctionnalités dans le frontend React et le backend Node.js. L’équipe utilisait LiveScript dans le code et MongoDB comme base de données.",
+        "J’ai intégré Skyroom pour que les enseignants puissent créer une salle de classe virtuelle depuis Lernito.",
+      ],
       category: "Plateformes pédagogiques",
       title: "Mon premier poste de développeur junior chez Lernito",
       summary: "J’ai appris le HTML et le CSS au sein de l’équipe de développement de Lernito. Je passais une bonne partie de mon temps à corriger des bugs sur la plateforme pédagogique. J’ai aussi intégré Skyroom pour que les enseignants puissent créer leurs cours en direct depuis Lernito.",
@@ -299,6 +348,11 @@ export const content: ContentTranslation = {
       ],
     },
     "lc-bvqa": {
+      technologyUses: [
+        "J’ai développé la chaîne d’évaluation de la qualité en Python. L’extracteur de caractéristiques Inception-v3 utilise PyTorch et s’exécute sur GPU grâce à CUDA.",
+        "OpenCV lit les vidéos et extrait les images fournies au modèle.",
+        "J’ai utilisé scikit-learn pour standardiser les caractéristiques, ajuster un modèle linéaire de régression à vecteurs de support et effectuer la validation croisée.",
+      ],
       category: "IA appliquée",
       title: "Estimer la qualité vidéo sans référence",
       seoTitle: "LC-BVQA : évaluation de la qualité vidéo sans référence",

@@ -21,6 +21,7 @@ export function SiteFooter({ locale, messages: m }: { locale: Locale; messages: 
           <nav className="footer-nav" aria-labelledby="footer-portfolio">
             <h2 id="footer-portfolio" className="eyebrow">{m.home.portfolio}</h2>
             <Link href={localizedPath(locale, "/work")}>{m.nav.work}</Link>
+            <Link href={localizedPath(locale, "/#technologies")}>{m.nav.technologies}</Link>
             <Link href={localizedPath(locale, "/#about")}>{m.nav.about}</Link>
             {showHobbies && <Link href={localizedPath(locale, "/#hobbies")}>{m.nav.hobbies}</Link>}
             <Link href={localizedPath(locale, "/#contact")}>{m.nav.contact}</Link>
