@@ -769,6 +769,89 @@ h2 > span { color: var(--accent); }
 }
 .journal-outcome dt { color: var(--soft-ink); font-size: .8rem; }
 .journal-outcome dd { font-weight: 650; }
+.author-console {
+  display: grid;
+  gap: clamp(1.4rem, 3vw, 2.25rem);
+  padding-block: clamp(1.5rem, 3.5vw, 2.5rem);
+  border-block-end: 1px solid #d3d1c4;
+}
+.author-console h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.04em; }
+.author-console h3 { font-size: 1.1rem; font-weight: 650; }
+.author-console p { max-width: 74ch; margin-block-start: .3rem; color: var(--soft-ink); }
+.author-console-pair { display: grid; gap: .8rem; }
+.author-console-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.author-console-shot {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #d3d1c4;
+  border-radius: .65rem;
+  background: var(--card);
+  text-align: start;
+}
+.author-console-shot:is(:hover, :focus-visible) { border-color: var(--paper-accent); }
+.author-console-shot:focus-visible { outline-color: var(--paper-accent); }
+.author-console-version {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .5rem .75rem;
+  border-block-end: 1px solid #d3d1c4;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.author-console-version svg { flex: none; color: var(--paper-accent); }
+.author-console-shot img { display: block; width: 100%; height: auto; }
+.author-console-overlay { position: fixed; z-index: 30; inset: 0; background: var(--ink); }
+.author-console-viewer {
+  position: fixed;
+  z-index: 31;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--ink);
+  color: var(--paper);
+}
+.author-console-viewer-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.6rem, 2vw, 1.25rem);
+  padding: max(.65rem, env(safe-area-inset-top)) clamp(.65rem, 2.5vw, 1.75rem) .65rem;
+  border-block-end: 1px solid var(--line);
+  background: var(--panel);
+}
+.author-console-viewer-bar h2 { font-size: clamp(1rem, 2.5vw, 1.45rem); line-height: 1.2; letter-spacing: -.02em; }
+.author-console-viewer-bar p { color: var(--muted); font-size: .82rem; }
+.author-console-back, .author-console-size {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: 2.75rem;
+  padding: .35rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  font-size: .85rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.author-console-back { color: var(--accent); }
+.author-console-back:is(:hover, :focus-visible), .author-console-size:is(:hover, :focus-visible) { border-color: var(--accent); }
+.author-console-back svg { flex: none; }
+[dir="rtl"] .author-console-back svg { transform: scaleX(-1); }
+.author-console-viewer-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(.5rem, 2vw, 1.5rem);
+}
+.author-console-viewer-image img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.author-console-viewer-image[data-actual-size="true"] { display: block; overflow: auto; overscroll-behavior: contain; }
+.author-console-viewer-image[data-actual-size="true"] img { max-width: none; max-height: none; margin-inline: auto; }
+.author-console-viewer-image:focus-visible { outline-offset: -4px; }
 .manuscript-workflow { margin-block: 1.6rem .3rem; padding: clamp(1rem, 3vw, 2rem); border-radius: .75rem; background: var(--card); }
 .manuscript-workflow h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: -.04em; }
 .manuscript-workflow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; margin-block-start: 1.2rem; }
@@ -817,6 +900,7 @@ h2 > span { color: var(--accent); }
 @media (max-width: 700px) {
   .journal-case-intro, .journal-outcome { grid-template-columns: 1fr; }
   .journal-case-intro h1 { font-size: clamp(2rem, 8.5vw, 3.5rem); }
+  .author-console-screens { grid-template-columns: 1fr; }
   .journal-leadership { grid-template-columns: 1fr; }
   .journal-review { padding-inline-start: 0; border-inline-start: 0; border-block-start: 1px solid var(--paper-accent); padding-block-start: 1rem; }
   .manuscript-workflow ol { grid-template-columns: 1fr; }

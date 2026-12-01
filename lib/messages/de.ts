@@ -116,6 +116,20 @@ export const messages: Messages = {
       specs: { title: "Vom Verhalten des Altsystems zu getesteten Modulen", body: "Für die Altanwendung gab es weder Versionskontrolle noch Dokumentation. Wir verfolgten jede Funktion mithilfe von KI im PHP-Code, entwarfen eine Spezifikation und ließen sie von einem Systemexperten prüfen. Wir teilten die bestätigten Spezifikationen in Aufgaben auf, setzten im Frontend und Backend auf testgetriebene Entwicklung und verglichen die fertigen Module mit der laufenden Altanwendung." },
       agents: { title: "Was unsere Claude-Agenten bei der Prüfung fanden", body: "Wir entwickelten zwei Arten von Claude-Agenten zur Validierung. Die einen verglichen den alten mit dem neuen Code, um fehlende Szenarien zu finden. Die anderen leiteten Testszenarien aus der Altanwendung ab und prüften sie im Browser in der neuen Anwendung. Dabei fiel ein fehlender Schritt auf. Autoren sollten vor der Einreichung die Regeln zur Manuskripteinreichung sehen. Wir ergänzten diesen Schritt in der neuen Konsole." },
     },
+    authorConsole: {
+      title: "Der Autorenbereich vor und nach der Neugestaltung",
+      open: "Wählen Sie einen Screenshot aus, um ihn zu vergrößern.",
+      legacy: "Bisheriger Autorenbereich",
+      rebuilt: "Neuer Autorenbereich",
+      back: "Zurück",
+      actualSize: "Originalgröße",
+      fit: "Ans Fenster anpassen",
+      screens: {
+        overview: { title: "Autoren-Dashboard", caption: "Das bisherige Dashboard gruppierte Links nach Status. Das neue bietet eine Manuskriptsuche und zeigt den Fortschritt jedes Entwurfs auf einer eigenen Karte." },
+        manuscript: { title: "Manuskriptdetails", caption: "Die Daten desselben Manuskripts stehen jetzt in eigenen Abschnitten. Die englischen und arabischen Titel haben jeweils einen eigenen Platz." },
+        submission: { title: "Einreichungsassistent", caption: "Die neue Titeleingabe behält die Reihenfolge und die zweisprachigen Felder bei. Der aktuelle Schritt ist hervorgehoben und abgeschlossene Schritte sind gekennzeichnet." },
+      },
+    },
     journalOutcome: {
       method: "Die öffentliche Startseite übertrug die Übersetzungen der gesamten Anwendung. Ich begrenzte den an den Browser gesendeten Katalog auf die tatsächlich genutzten Bereiche. Den ersten Seitenabschnitt ließ ich auf dem Server rendern, während Anzeigen und verwandte Zeitschriften luden.",
       change: "weniger englische Übersetzungsdaten",

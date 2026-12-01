@@ -116,6 +116,20 @@ export const messages: Messages = {
       specs: { title: "Du comportement de l’ancien système aux modules testés", body: "L’ancienne application n’avait ni gestion de versions ni documentation. Nous nous sommes servis de l’IA pour suivre chaque fonctionnalité dans le code PHP et rédiger une spécification, puis l’avons fait valider par un spécialiste du système. Nous avons découpé les spécifications validées en tâches, pratiqué le développement piloté par les tests côté frontend et backend, puis comparé le comportement des modules terminés à celui de l’application en service." },
       agents: { title: "Ce que nos agents de validation Claude ont repéré", body: "Nous avons créé deux types d’agents Claude pour la validation. Certains comparaient le code des deux applications pour repérer les scénarios manquants. Les autres rédigeaient des scénarios de test à partir de l’ancienne application et les vérifiaient dans la nouvelle à l’aide d’un navigateur. Ces vérifications ont révélé une étape manquante. Les auteurs devaient voir les règles de soumission avant de commencer leur dépôt. Nous avons ajouté cette étape à la nouvelle console." },
     },
+    authorConsole: {
+      title: "L’espace auteur avant et après la refonte",
+      open: "Sélectionnez une capture pour l’agrandir.",
+      legacy: "Ancien espace",
+      rebuilt: "Espace refondu",
+      back: "Retour",
+      actualSize: "Taille réelle",
+      fit: "Adapter à l’écran",
+      screens: {
+        overview: { title: "Tableau de bord de l’auteur", caption: "L’ancien tableau de bord regroupait les liens par statut. Le nouveau permet de rechercher des manuscrits et affiche la progression de chaque brouillon sur sa propre carte." },
+        manuscript: { title: "Détails du manuscrit", caption: "Les données du même manuscrit passent d’un tableau à des sections distinctes, avec un espace réservé aux titres en anglais et en arabe." },
+        submission: { title: "Assistant de soumission", caption: "L’étape de saisie du titre conserve l’ordre des étapes et les champs bilingues. L’étape en cours est mise en évidence et les étapes terminées sont signalées." },
+      },
+    },
     journalOutcome: {
       method: "La page publique envoyait au navigateur les traductions de toute l’application. J’ai limité le catalogue envoyé au navigateur aux rubriques utilisées par la page. J’ai aussi fait afficher le contenu principal par le serveur pendant le chargement des annonces et des revues associées.",
       change: "de données de traduction anglaise en moins",

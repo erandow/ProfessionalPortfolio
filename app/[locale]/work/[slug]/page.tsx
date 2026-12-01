@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowDown, ArrowUpRight, BookOpen, ChevronDown, ScanLine } from "lucide-react";
 import { AiGuideVideo } from "@/components/ai-guide-video";
 import { AcademyArchitecture } from "@/components/academy-architecture";
+import { AuthorConsoleComparison } from "@/components/author-console-comparison";
 import { CaseViews } from "@/components/case-views";
 import { ProjectImage } from "@/components/project-grid";
 import { QualityPaper } from "@/components/quality-paper";
@@ -200,6 +201,7 @@ export default async function CasePage({ params }: CasePageProps) {
         {isJournal ? (
           <>
             <CaseSections sections={[journal.rollout]} />
+            <AuthorConsoleComparison copy={work.authorConsole} />
             <ManuscriptWorkflow workflow={work.manuscriptWorkflow} />
             <section className="case-block journal-platform" aria-labelledby="journal-platform-heading">
               <h2 id="journal-platform-heading">{journal.platform.heading}</h2>

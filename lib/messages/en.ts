@@ -139,6 +139,20 @@ export const en = {
       specs: { title: "From legacy behavior to tested modules", body: "The legacy application had no version control or documentation. We used AI to trace each feature through the PHP code and draft a specification, then had a system expert confirm it. We broke the approved specs into tasks, used test-driven development in both the frontend and backend, and checked the finished modules against the running legacy application." },
       agents: { title: "What our Claude validation agents caught", body: "We built two kinds of Claude agents for validation. Some compared the legacy and new code for missing scenarios. Others wrote test scenarios from the legacy application and used a browser to check them in the new one. The checks showed that the new console skipped the manuscript submission rules authors were supposed to see before they started. We restored that step." },
     },
+    authorConsole: {
+      title: "The author console, before and after",
+      open: "Select a screenshot to enlarge it.",
+      legacy: "Legacy console",
+      rebuilt: "Rebuilt console",
+      back: "Back",
+      actualSize: "Actual size",
+      fit: "Fit to screen",
+      screens: {
+        overview: { title: "Author dashboard", caption: "The legacy dashboard grouped links by status. The rebuild adds manuscript search and shows each draft’s progress on its own card." },
+        manuscript: { title: "Manuscript details", caption: "The same submission moves from a metadata table to grouped sections, with English and Arabic titles given their own space." },
+        submission: { title: "Submission wizard", caption: "The rebuilt title step keeps the existing sequence and bilingual fields, with the current step highlighted and completed steps marked." },
+      },
+    },
     journalOutcome: {
       method: "The public page sent readers translations for the entire application. I limited the catalogue sent to the browser to the sections the page actually used. I also rendered the opening content on the server so readers could see it while ads and related journals loaded.",
       change: "less English translation data",
