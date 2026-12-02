@@ -16,8 +16,8 @@ const groups = [
 
 export function TechnologiesSection({ locale, messages }: { locale: Locale; messages: Messages }) {
   return (
-    <section id="technologies" className="shell section-space technologies-section" aria-labelledby="technologies-title">
-      <div className="technology-board">
+    <section id="technologies" className="technologies-section" aria-labelledby="technologies-title">
+      <div className="shell section-space">
         <header className="technology-header">
           <div className="technology-heading">
             <h2 id="technologies-title">{messages.technologies.title}<span>.</span></h2>

@@ -393,16 +393,13 @@ h2 > span { color: var(--accent); }
   .project-link:hover .project-art img { transform: rotate(0) scale(1.035); }
 }
 
-.technologies-section { border-block-end: 1px solid var(--line); }
-.technology-board {
-  --board-paper: color-mix(in srgb, var(--accent) 15%, var(--paper));
-  --board-border: color-mix(in srgb, var(--ink) 18%, var(--board-paper));
-  padding: clamp(1rem, 3.5vw, 3rem);
-  border: 1px solid var(--board-border);
-  border-radius: clamp(1.25rem, 4vw, 2.25rem);
+.technologies-section {
+  --technology-surface: color-mix(in srgb, var(--accent) 15%, var(--paper));
+  --technology-border: color-mix(in srgb, var(--ink) 18%, var(--technology-surface));
+  scroll-margin-block-start: 0;
   background:
     radial-gradient(ellipse at 70% 0%, color-mix(in srgb, var(--accent) 40%, transparent), transparent 62%),
-    var(--board-paper);
+    var(--technology-surface);
   color: var(--ink);
   color-scheme: light;
 }
@@ -421,7 +418,7 @@ h2 > span { color: var(--accent); }
 .technology-heading h2 span { color: var(--paper-accent); }
 .technology-work-link {
   margin-block-start: clamp(1.1rem, 3vw, 1.65rem);
-  border-color: var(--board-border);
+  border-color: var(--technology-border);
   background: var(--ink);
   color: var(--paper);
 }
@@ -439,11 +436,11 @@ h2 > span { color: var(--accent); }
   position: absolute;
   z-index: -1;
   inset: 5% 12%;
-  border: 1px solid var(--board-border);
+  border: 1px solid var(--technology-border);
   border-radius: 50% 50% 1.25rem 1.25rem / 72% 72% 1.25rem 1.25rem;
   background:
     radial-gradient(color-mix(in srgb, var(--paper-accent) 30%, transparent) 1px, transparent 1px) center / .8rem .8rem,
-    linear-gradient(color-mix(in srgb, var(--accent) 45%, var(--paper)), var(--board-paper));
+    linear-gradient(color-mix(in srgb, var(--accent) 45%, var(--paper)), var(--technology-surface));
   content: "";
 }
 .technology-scene img { width: min(91%, 22rem); height: auto; }
