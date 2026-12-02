@@ -105,6 +105,19 @@ export const messages: Messages = {
       ],
       paper: "Fachartikel",
     },
+    trowebCase: {
+      ledLabel: "Frontend-Leitung",
+      led: "Architektur, schrittweise Migration, Code-Reviews und Betreuung eines dreiköpfigen Teams.",
+      builtLabel: "Umsetzung",
+      built: "Discover, Sammlungsansicht, die gesamte Chat-Oberfläche und Zugriffsprüfungen beim Quellenabruf.",
+      title: "Von der Sammlung zur Antwort mit Quellen",
+      caption: "Beispielablauf",
+      stages: [
+        { title: "Sammlung auswählen", body: "Das Eingabefeld zeigt die CMS-Struktur. Gesperrte Untersammlungen sind nicht auswählbar." },
+        { title: "Frage stellen", body: "Der Agent prüft beim Abruf die Zugriffsrechte der Dokumente. Die Antwort erscheint schrittweise mit Quellenverweisen im Text." },
+        { title: "Quelle prüfen", body: "Die zitierte Passage und ihren Kontext im Chat lesen und anschließend das vollständige Dokument im CMS öffnen." },
+      ],
+    },
     journalCase: {
       goal: "NotionWave übertrug mir die Migration der Zeitschriftenplattform der Egyptian Knowledge Bank, nachdem ein früherer Anlauf gescheitert war. Die Fristen rückten näher. Ich sollte die Zeitschriften auf eine neu gestaltete Konsole umstellen, während Autoren und Redaktionen weiterarbeiten konnten.",
       ledLabel: "Was ich geleitet habe",

@@ -129,6 +129,19 @@ export const en = {
       field: "Abstract Maximum Words",
       hint: "The administrator chooses the limit and saves the change.",
     },
+    trowebCase: {
+      ledLabel: "Frontend leadership",
+      led: "Architecture, staged migration, code reviews and mentoring for a three-person team.",
+      builtLabel: "Hands-on work",
+      built: "Discover, collection browsing, the full chat UI and permission checks during source retrieval.",
+      title: "From collection to cited answer",
+      caption: "Example workflow",
+      stages: [
+        { title: "Choose a collection", body: "The chat composer shows the CMS tree. Locked subcollections cannot be selected." },
+        { title: "Ask a question", body: "The agent checks document permissions as it retrieves sources. The answer streams with inline citations." },
+        { title: "Inspect the source", body: "Read the cited passage and its surrounding context in chat, then open the full document in the CMS." },
+      ],
+    },
     journalCase: {
       goal: "NotionWave asked me to take over the Egyptian Knowledge Bank’s journal platform migration after an earlier attempt fell short. With deadlines approaching, I needed to move journals to a redesigned console and keep their existing workflows available during the transition.",
       ledLabel: "What I led",

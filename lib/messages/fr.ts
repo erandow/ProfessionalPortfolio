@@ -105,6 +105,19 @@ export const messages: Messages = {
       ],
       paper: "Article de recherche",
     },
+    trowebCase: {
+      ledLabel: "Pilotage du frontend",
+      led: "Architecture, migration progressive, revues de code et accompagnement d’une équipe de trois personnes.",
+      builtLabel: "Développement",
+      built: "Discover, navigation dans les collections, interface de chat complète et contrôle des accès aux sources.",
+      title: "De la collection à la réponse sourcée",
+      caption: "Exemple de parcours",
+      stages: [
+        { title: "Choisir une collection", body: "Le champ de saisie affiche l’arborescence du CMS. Les sous-collections verrouillées sont indisponibles." },
+        { title: "Poser une question", body: "L’agent vérifie les droits sur les documents lors de la recherche. La réponse s’affiche progressivement avec ses références." },
+        { title: "Vérifier la source", body: "Lire le passage cité et son contexte dans le chat, puis ouvrir le document complet dans le CMS." },
+      ],
+    },
     journalCase: {
       goal: "NotionWave m’a confié la migration de la plateforme de revues de la Banque égyptienne du savoir après une première tentative qui n’avait pas abouti. Les échéances approchaient. Je devais faire passer les revues à une console repensée tout en permettant aux auteurs et aux équipes éditoriales de poursuivre leur travail.",
       ledLabel: "Ce que j’ai piloté",

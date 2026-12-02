@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowDown, ArrowUpRight, BookOpen, ChevronDown, ScanLine } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BookOpen, ChevronDown, FileSearch, FolderTree, MessageSquareText, ScanLine } from "lucide-react";
 import { AiGuideVideo } from "@/components/ai-guide-video";
 import { AcademyArchitecture } from "@/components/academy-architecture";
 import { AuthorConsoleComparison } from "@/components/author-console-comparison";
@@ -51,6 +51,31 @@ function CaseSections({ sections }: { sections: readonly { title: string; body: 
       <p>{body}</p>
     </section>
   ));
+}
+
+const trowebStageIcons = [FolderTree, MessageSquareText, FileSearch];
+
+function TrowebWorkflow({ copy }: { copy: Messages["work"]["trowebCase"] }) {
+  return (
+    <section className="troweb-workflow" aria-labelledby="troweb-workflow-title">
+      <header>
+        <p className="eyebrow">{copy.caption}</p>
+        <h2 id="troweb-workflow-title">{copy.title}</h2>
+      </header>
+      <ol>
+        {copy.stages.map(({ title, body }, index) => {
+          const Icon = trowebStageIcons[index];
+          return (
+            <li key={title}>
+              <span className="troweb-stage-icon"><Icon size={28} strokeWidth={1.6} aria-hidden="true" /></span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
 }
 
 function GuideWalkthrough({ example }: { example: Messages["work"]["guideExample"] }) {
@@ -157,7 +182,23 @@ export default async function CasePage({ params }: CasePageProps) {
   if (!project) notFound();
   const isGuide = project.slug === "ekb-ai-guide";
   const isJournal = project.slug === "ekb";
+  const isTroweb = project.slug === "troweb";
+  const hasOwnership = isJournal || isTroweb;
   const journal = work.journalCase;
+  const ownership = isTroweb ? work.trowebCase : journal;
+  const technologySection = (
+    <section id="technologies" className="case-technologies" aria-labelledby="case-technologies-title">
+      <h2 id="case-technologies-title">{work.stack}</h2>
+      <dl>
+        {project.stack.map(({ names, use }) => (
+          <div key={names[0]}>
+            <dt><bdi dir="ltr">{names.join(" · ")}</bdi></dt>
+            <dd>{use}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
   const relatedCaseLink = relatedProject && (
     <Link href={localizedPath(locale, `/work/${relatedProject.slug}`)} className="related-case text-link">
       {relatedProject.title}<ArrowUpRight size={18} aria-hidden="true" />
@@ -167,7 +208,7 @@ export default async function CasePage({ params }: CasePageProps) {
   return (
     <div className="light-section">
       <article className="shell section-space case-study" data-project={project.slug}>
-        <header className={isJournal ? "page-heading journal-case-intro" : "page-heading"}>
+        <header className={hasOwnership ? "page-heading journal-case-intro" : "page-heading"}>
           <div>
             <Link href={localizedPath(locale, "/work")} className="text-link">{work.all}</Link>
             <p className="eyebrow section-kicker project-meta">
@@ -175,7 +216,7 @@ export default async function CasePage({ params }: CasePageProps) {
               {"badge" in project && <span className="project-badge">{work[project.badge]}</span>}
             </p>
             <h1>{project.title}<span>.</span></h1>
-            {isJournal && <p className="journal-role">{project.role}</p>}
+            {hasOwnership && <p className="journal-role">{project.role}</p>}
             <p>{isJournal ? journal.goal : project.summary}</p>
             {isGuide && (
               <a href="#guide-demo" className="button button-light">
@@ -183,31 +224,21 @@ export default async function CasePage({ params }: CasePageProps) {
               </a>
             )}
           </div>
-          {isJournal && (
+          {hasOwnership && (
             <dl className="journal-ownership">
-              <div><dt className="eyebrow">{journal.ledLabel}</dt><dd>{journal.led}</dd></div>
-              <div><dt className="eyebrow">{journal.builtLabel}</dt><dd>{journal.built}</dd></div>
+              <div><dt className="eyebrow">{ownership.ledLabel}</dt><dd>{ownership.led}</dd></div>
+              <div><dt className="eyebrow">{ownership.builtLabel}</dt><dd>{ownership.built}</dd></div>
             </dl>
           )}
         </header>
-        {!isJournal && !isGuide && (project.slug === "ashti" ? <AcademyArchitecture locale={locale} /> : project.slug === "lc-bvqa" ? <QualityPipeline copy={work.qualityPipeline} /> : <ProjectImage slug={project.slug} alt={project.slug in work.artwork ? work.artwork[project.slug as keyof typeof work.artwork] : ""} wide />)}
-        {!isJournal && (
+        {!hasOwnership && !isGuide && (project.slug === "ashti" ? <AcademyArchitecture locale={locale} /> : project.slug === "lc-bvqa" ? <QualityPipeline copy={work.qualityPipeline} /> : <ProjectImage slug={project.slug} alt={project.slug in work.artwork ? work.artwork[project.slug as keyof typeof work.artwork] : ""} wide />)}
+        {!hasOwnership && (
           <dl className="case-role">
             <dt className="eyebrow">{work.role}</dt>
             <dd>{project.role}</dd>
           </dl>
         )}
-        <section id="technologies" className="case-technologies" aria-labelledby="case-technologies-title">
-          <h2 id="case-technologies-title">{work.stack}</h2>
-          <dl>
-            {project.stack.map(({ names, use }) => (
-              <div key={names[0]}>
-                <dt><bdi dir="ltr">{names.join(" · ")}</bdi></dt>
-                <dd>{use}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
+        {!isTroweb && technologySection}
         {isJournal ? (
           <>
             <CaseSections sections={[journal.rollout]} />
@@ -240,6 +271,16 @@ export default async function CasePage({ params }: CasePageProps) {
             <CaseSections sections={[...project.experience.slice(1), ...project.engineering]} />
             <GuideValidation copy={work.guideCase} locale={locale} />
             {relatedCaseLink}
+          </>
+        ) : isTroweb ? (
+          <>
+            <TrowebWorkflow copy={work.trowebCase} />
+            <CaseSections sections={project.experience} />
+            <details className="journal-details troweb-details">
+              <summary>{work.engineering}<ChevronDown size={20} aria-hidden="true" /></summary>
+              <CaseSections sections={project.engineering} />
+              {technologySection}
+            </details>
           </>
         ) : <CaseViews
           labels={{ details: work.details, view: work.view, experience: work.experience, engineering: work.engineering }}
