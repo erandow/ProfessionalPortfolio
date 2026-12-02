@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Braces, Database, ScanEye, Server, Sparkle } from "lucide-react";
+import { Braces, Database, ScanEye, Server } from "lucide-react";
 import workbench from "@/assets/technology-workbench.webp";
 import { TechnologyTags } from "@/components/technology-tags";
 import { technologies } from "@/lib/content";
@@ -25,8 +25,6 @@ export function TechnologiesSection({ locale, messages }: { locale: Locale; mess
           </div>
           <div className="technology-scene" aria-hidden="true">
             <Image src={workbench} alt="" sizes="(max-width: 540px) 232px, 352px" />
-            <Sparkle className="technology-glint technology-glint-start" strokeWidth={1.4} />
-            <Sparkle className="technology-glint technology-glint-end" strokeWidth={1.4} />
           </div>
         </header>
         <div className="technology-groups">

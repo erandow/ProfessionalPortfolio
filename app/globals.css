@@ -424,29 +424,27 @@ h2 > span { color: var(--accent); }
 }
 .technology-work-link:is(:hover, :focus-visible) { background: var(--paper-accent); }
 .technology-scene {
+  --technology-grid: color-mix(in srgb, var(--paper-accent) 15%, transparent);
   position: relative;
   isolation: isolate;
   display: grid;
   place-items: center;
   min-inline-size: 0;
   min-block-size: clamp(10rem, 24vw, 17rem);
-  color: var(--paper-accent);
 }
 .technology-scene::before {
   position: absolute;
   z-index: -1;
-  inset: 5% 12%;
+  inset: 9% 12%;
   border: 1px solid var(--technology-border);
-  border-radius: 50% 50% 1.25rem 1.25rem / 72% 72% 1.25rem 1.25rem;
+  border-radius: .75rem;
   background:
-    radial-gradient(color-mix(in srgb, var(--paper-accent) 30%, transparent) 1px, transparent 1px) center / .8rem .8rem,
-    linear-gradient(color-mix(in srgb, var(--accent) 45%, var(--paper)), var(--technology-surface));
+    linear-gradient(var(--technology-grid) 1px, transparent 1px) center / 1rem 1rem,
+    linear-gradient(90deg, var(--technology-grid) 1px, transparent 1px) center / 1rem 1rem,
+    linear-gradient(color-mix(in srgb, var(--accent) 30%, var(--paper)), var(--technology-surface));
   content: "";
 }
 .technology-scene img { width: min(91%, 22rem); height: auto; }
-.technology-glint { position: absolute; z-index: 1; }
-.technology-glint-start { inset-block-start: 27%; inset-inline-start: 6%; width: 1.45rem; height: 1.45rem; }
-.technology-glint-end { inset-block-start: 15%; inset-inline-end: 10%; width: 2rem; height: 2rem; }
 .technology-groups {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -497,19 +495,6 @@ h2 > span { color: var(--accent); }
   .technology-group, .technology-group-icon { transition: transform .24s ease, box-shadow .24s ease; }
   .technology-group:hover { transform: translateY(-4px); box-shadow: 0 7px 0 color-mix(in srgb, var(--ink) 14%, transparent); }
   .technology-group:hover .technology-group-icon { transform: rotate(-8deg); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .technology-glint {
-      animation: technology-glint linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 55%;
-    }
-    @keyframes technology-glint {
-      from { transform: translateY(.9rem) rotate(-30deg) scale(.5); opacity: .3; }
-      to { transform: translateY(-.3rem) rotate(12deg) scale(1); opacity: 1; }
-    }
-  }
 }
 .technology-tags { display: flex; flex-wrap: wrap; gap: .35rem; }
 .technology-tags li {
